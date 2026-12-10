@@ -1,0 +1,1262 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SubFlow — Visão Geral</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../brand/tokens.css" />
+  <link rel="stylesheet" href="../brand/global.css" />
+  <style>
+    /* Grids & Cards específicos da Visão Geral */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-4);
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: var(--space-4);
+    }
+
+    .widgets-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-4);
+    }
+
+    .widgets-grid .card {
+      justify-content: space-between;
+    }
+
+    .tier-metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-3);
+      margin-top: auto;
+      padding-top: var(--space-3);
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .tier-metric-box {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .tier-metric-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .tier-grid {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: var(--space-5);
+      align-items: center;
+    }
+
+    .tier-donut-box {
+      display: flex;
+      align-items: center;
+      gap: var(--space-4);
+    }
+
+    /* KPIs */
+    .kpi-card {
+      padding: var(--space-4) 18px;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .kpi-mid {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .kpi-label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .kpi-spark-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-2);
+    }
+
+    .kpi-value {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    /* Gráfico interativo e tooltip */
+    .chart-interactive-wrap {
+      position: relative;
+      width: 100%;
+    }
+
+    .chart-guide-line {
+      transition: stroke 0.15s ease;
+    }
+
+    .chart-point-group {
+      cursor: pointer;
+    }
+
+    .chart-point-group:focus {
+      outline: none;
+    }
+
+    .chart-tooltip {
+      position: absolute;
+      z-index: 30;
+      pointer-events: none;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      box-shadow: var(--shadow-md);
+      min-width: 210px;
+      font-size: 12px;
+      opacity: 0;
+      transform: translate(-50%, calc(-100% - 12px));
+      transition: opacity 0.12s ease;
+    }
+
+    .chart-tooltip.is-visible {
+      opacity: 1;
+    }
+
+    .chart-tooltip.align-left {
+      transform: translate(-12%, calc(-100% - 12px));
+    }
+
+    .chart-tooltip.align-right {
+      transform: translate(-88%, calc(-100% - 12px));
+    }
+
+    .chart-tooltip-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 12.5px;
+      margin-bottom: 6px;
+      color: var(--text-primary);
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .chart-tooltip-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 2px 0;
+      color: var(--text-secondary);
+    }
+
+    .chart-tooltip-val {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+    }
+
+    /* Entregas */
+    .stacked-bar {
+      display: flex;
+      height: 12px;
+      width: 100%;
+      border-radius: 3px;
+      overflow: hidden;
+      gap: 2px;
+    }
+
+    .delivery-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .delivery-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+    }
+
+    .legend-key {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-secondary);
+    }
+
+    .legend-swatch {
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    /* Satisfação & Comentários */
+    .rating-summary {
+      display: flex;
+      align-items: center;
+      gap: var(--space-5);
+      padding-bottom: var(--space-3);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .rating-score {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .rating-bars {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .rating-bar-row {
+      display: grid;
+      grid-template-columns: 26px 1fr 32px;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .comment-item {
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .comment-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    /* Split & Donut */
+    .split-bar {
+      display: flex;
+      height: 8px;
+      width: 100%;
+      border-radius: 3px;
+      overflow: hidden;
+      gap: 2px;
+    }
+
+    .split-cols {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-3);
+      padding-top: var(--space-3);
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .donut-wrap {
+      display: flex;
+      align-items: center;
+      gap: var(--space-5);
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 1024px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .main-grid, .widgets-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 760px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 600px) {
+      .tier-metrics-grid { grid-template-columns: 1fr; }
+      .tier-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+
+</head>
+<body>
+  <div class="app-layout" id="app-layout">
+    <!-- Sidebar Esquerda Retrabalhada -->
+    <aside class="sidebar" id="app-sidebar">
+      <div class="sidebar-top">
+        <div class="sidebar-brand">
+          <a href="./visao-geral.html" class="sidebar-brand-link" title="SubFlow">
+            <svg viewBox="0 0 32 32" width="22" height="22" fill="none" aria-hidden="true">
+              <path d="M5 10.5C5 7.46243 7.46243 5 10.5 5H24.5C25.8807 5 27 6.11929 27 7.5V10C27 11.3807 25.8807 12.5 24.5 12.5H12.5C11.1193 12.5 10 13.6193 10 15V15.5H7.5C6.11929 15.5 5 14.3807 5 13V10.5Z" fill="#6D28D9" />
+              <path d="M27 21.5C27 24.5376 24.5376 27 21.5 27H7.5C6.11929 27 5 25.8807 5 24.5V22C5 20.6193 6.11929 19.5 7.5 19.5H19.5C20.8807 19.5 22 18.3807 22 17V16.5H24.5C25.8807 16.5 27 17.6193 27 19V21.5Z" fill="currentColor" />
+              <rect x="13" y="13.5" width="6" height="5" rx="1.5" fill="#6D28D9" />
+            </svg>
+            <span class="sidebar-brand-name">SubFlow</span>
+          </a>
+          <button type="button" class="collapse-btn" id="btn-collapse" title="Recolher menu" aria-label="Recolher menu">
+            <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="10 3 5 8 10 13" /></svg>
+          </button>
+        </div>
+
+        <div class="workspace-chip">
+          <div class="workspace-avatar">CR</div>
+          <div class="workspace-meta" style="min-width: 0;">
+            <div style="font-size: 12.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Café Raiz Clube</div>
+            <div style="font-size: 11px; color: var(--text-muted);">Parceiro</div>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav" aria-label="Navegação principal">
+          <div class="nav-group">
+            <div class="nav-group-label">Operação</div>
+            <a href="./visao-geral.html" class="nav-item is-active">
+              <span class="nav-item-left">
+                <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="5" height="5" rx="1" /><rect x="9" y="2" width="5" height="5" rx="1" /><rect x="2" y="9" width="5" height="5" rx="1" /><rect x="9" y="9" width="5" height="5" rx="1" /></svg>
+                <span class="nav-label">Visão Geral</span>
+              </span>
+            </a>
+            <button type="button" class="nav-item">
+              <span class="nav-item-left">
+                <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="6" cy="5" r="2.5" /><path d="M2 13.5c0-2.2 1.8-3.5 4-3.5s4 1.3 4 3.5" /><circle cx="11.5" cy="5.5" r="1.8" /><path d="M11.5 9.5c1.5 0 2.8.9 2.8 2.5" /></svg>
+                <span class="nav-label">Assinantes</span>
+              </span>
+            </button>
+            <button type="button" class="nav-item">
+              <span class="nav-item-left">
+                <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2.5 5.2L8 2.5l5.5 2.7v5.6L8 13.5l-5.5-2.7V5.2z" /><path d="M2.5 5.2L8 8l5.5-2.8M8 8v5.5" /></svg>
+                <span class="nav-label">Entregas</span>
+              </span>
+            </button>
+            <button type="button" class="nav-item" id="nav-reviews">
+              <span class="nav-item-left">
+                <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="8 2 9.9 5.8 14 6.4 11 9.3 11.7 13.4 8 11.5 4.3 13.4 5 9.3 2 6.4 6.1 5.8 8 2" /></svg>
+                <span class="nav-label">Avaliações</span>
+              </span>
+            </button>
+          </div>
+
+          <div class="nav-group">
+            <div class="nav-group-label">Gestão</div>
+            <button type="button" class="nav-item">
+              <span class="nav-item-left">
+                <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3.5" width="12" height="9" rx="1.5" /><line x1="2" y1="6.5" x2="14" y2="6.5" /></svg>
+                <span class="nav-label">Financeiro</span>
+              </span>
+            </button>
+            <button type="button" class="nav-item">
+              <span class="nav-item-left">
+                <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="4.5" cy="8" r="2.2" /><circle cx="11.5" cy="4.5" r="2" /><circle cx="11.5" cy="11.5" r="2" /><line x1="6.5" y1="7" x2="9.6" y2="5.3" /><line x1="6.5" y1="9" x2="9.6" y2="10.7" /></svg>
+                <span class="nav-label">Integrações</span>
+              </span>
+            </button>
+          </div>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="status-line">
+          <span class="status-dot"></span>
+          <span class="status-text">Split ativo</span>
+        </div>
+
+        <button type="button" class="nav-item" id="notif-trigger" aria-expanded="false" aria-haspopup="true">
+          <span class="nav-item-left">
+            <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5.8a4 4 0 1 0-8 0c0 4.2-1.5 5.4-1.5 5.4h11S12 10 12 5.8z" /><path d="M6.8 13.5a1.4 1.4 0 0 0 2.4 0" /></svg>
+            <span class="nav-label">Notificações</span>
+          </span>
+          <span class="notif-dot" id="notif-dot" title="Novas notificações"></span>
+        </button>
+
+        <a href="./configuracoes.html" class="nav-item">
+          <span class="nav-item-left">
+            <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="2.2" /><path d="M8 2.2v1.3M8 12.5v1.3M2.2 8h1.3M12.5 8h1.3M3.9 3.9l.9.9M11.2 11.2l.9.9M12.1 3.9l-.9.9M4.8 11.2l-.9.9" /></svg>
+            <span class="nav-label">Configurações</span>
+          </span>
+        </a>
+
+        <div class="notif-popover" id="notif-popover" hidden>
+          <div class="notif-head">
+            <strong>Notificações</strong>
+            <button type="button" class="btn btn-ghost btn-sm" style="height: 26px; padding: 0 8px; font-size: 11.5px;" id="notif-clear-btn">Marcar como lidas</button>
+          </div>
+          <div class="notif-list">
+            <div>
+              <div class="notif-cat-title">Estoque</div>
+              <div class="notif-item">2 pedidos bloqueados por falta de grão torrado.</div>
+            </div>
+            <div>
+              <div class="notif-cat-title">Entregas</div>
+              <div class="notif-item">14 etiquetas prontas para emissão no ciclo.</div>
+            </div>
+            <div>
+              <div class="notif-cat-title">Novos pedidos</div>
+              <div class="notif-item">4 novas assinaturas aprovadas hoje.</div>
+            </div>
+            <div>
+              <div class="notif-cat-title">Perdas de pedidos</div>
+              <div class="notif-item">3 faturas em retentativa automática.</div>
+            </div>
+            <div>
+              <div class="notif-cat-title">Avaliações</div>
+              <div class="notif-item">Novo comentário de 5 estrelas em Café Especial.</div>
+            </div>
+          </div>
+          <div class="notif-foot">
+            <a href="./configuracoes.html#notificacoes" style="font-size: 12px; color: var(--brand-text); text-decoration: none; font-weight: 600;">Configurar alertas</a>
+          </div>
+        </div>
+
+        <!-- Centro de Usuário -->
+        <button type="button" class="user-trigger" id="user-menu-trigger" aria-expanded="false" aria-haspopup="true">
+          <div style="display: flex; align-items: center; gap: 9px; min-width: 0;">
+            <div class="avatar-circle">VR</div>
+            <div class="user-meta" style="min-width: 0;">
+              <div style="font-size: 12.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Victor Rubinec</div>
+              <div style="font-size: 11px; color: var(--text-muted);">Gestor</div>
+            </div>
+          </div>
+          <span class="user-chevron" style="color: var(--text-muted); font-size: 12px;">⋮</span>
+        </button>
+
+        <div class="user-popover" id="user-popover" hidden>
+          <a href="./configuracoes.html#perfil" class="user-pop-item">Perfil</a>
+          <a href="./configuracoes.html#geral" class="user-pop-item">Geral</a>
+          <button type="button" class="user-pop-item" id="quick-theme-btn">
+            <span>Tema</span>
+            <span class="badge badge-neutral badge-mono" id="quick-theme-label">Claro</span>
+          </button>
+          <div class="user-pop-sep"></div>
+          <a href="../brand/index.html" class="user-pop-item" style="color: var(--text-muted);">Brand Kit</a>
+          <button type="button" class="user-pop-item" style="color: var(--semantic-danger-text);">Sair</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main (sem topbar desktop) -->
+    <div class="main-shell">
+      <main class="content-wrap">
+        <div class="page-head">
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <button type="button" class="btn btn-secondary btn-sm mobile-menu-btn" id="mobile-menu-btn">Menu</button>
+            <div>
+              <h1>Visão Geral · Café Raiz Clube</h1>
+              <p class="page-sub">Saúde da base de assinantes, ganho líquido e andamento das entregas.</p>
+            </div>
+          </div>
+          <span class="badge badge-brand">Ciclo · Dezembro de 2026</span>
+        </div>
+
+        <!-- CAMADA 1: NÚCLEO OBRIGATÓRIO -->
+        <section aria-label="Indicadores essenciais">
+          <div class="kpi-grid">
+            <div class="card kpi-card">
+              <div class="kpi-label"><span>Assinantes Ativos</span><span class="badge badge-success badge-mono" id="kpi-subs-delta">+19</span></div>
+              <div class="kpi-spark-row">
+                <div class="kpi-value" id="kpi-subs-val">340</div>
+                <svg viewBox="0 0 84 28" width="84" height="28" fill="none" aria-hidden="true">
+                  <polyline points="2,23 16,20 30,18 44,17 58,11 72,8 82,4" stroke="var(--brand-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                  <circle cx="82" cy="4" r="2.5" fill="var(--brand-primary)" />
+                </svg>
+              </div>
+            </div>
+
+            <div class="card kpi-card">
+              <div class="kpi-label"><span>Ganho Líquido</span><span class="badge badge-brand badge-mono" id="kpi-net-delta">+14,2%</span></div>
+              <div class="kpi-spark-row">
+                <div class="kpi-value" id="kpi-net-val">R$ 34.890</div>
+                <svg viewBox="0 0 84 28" width="84" height="28" fill="none" aria-hidden="true">
+                  <polyline points="2,24 16,21 30,22 44,15 58,12 72,7 82,4" stroke="var(--semantic-success)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                  <circle cx="82" cy="4" r="2.5" fill="var(--semantic-success)" />
+                </svg>
+              </div>
+            </div>
+
+            <div class="card kpi-card">
+              <div class="kpi-label"><span>Entregas do Ciclo</span><span class="sf-mono-num" style="font-size: 12px;" id="kpi-deliv-pct">93,5%</span></div>
+              <div class="kpi-mid">
+                <div class="kpi-value" id="kpi-deliv-val">318 / 340</div>
+                <div class="progress-track">
+                  <div class="progress-fill progress-fill--success" id="kpi-deliv-bar" style="width: 93.5%;"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card kpi-card">
+              <div class="kpi-label"><span>Retenção Mensal</span><span class="badge badge-success badge-mono">+0,8 p.p.</span></div>
+              <div class="kpi-mid">
+                <div class="kpi-value" id="kpi-ret-val">96,2%</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- BLOCO PRINCIPAL FIXO: Evolução de Assinaturas + Status de Entregas -->
+        <section class="main-grid" aria-label="Evolução e Entregas">
+          <div class="card">
+            <div class="card-head" style="align-items: center; flex-wrap: wrap;">
+              <h2 class="card-title">Evolução de Assinaturas</h2>
+              <div class="seg-control" id="subs-range-control" role="group" aria-label="Período do gráfico de assinaturas">
+                <button type="button" class="seg-control-btn" data-range="day" aria-pressed="false">Dia</button>
+                <button type="button" class="seg-control-btn" data-range="week" aria-pressed="false">Semana</button>
+                <button type="button" class="seg-control-btn" data-range="month" aria-pressed="true">Mês</button>
+                <button type="button" class="seg-control-btn" data-range="3m" aria-pressed="false">3M</button>
+                <button type="button" class="seg-control-btn" data-range="6m" aria-pressed="false">6M</button>
+                <button type="button" class="seg-control-btn" data-range="1y" aria-pressed="false">1A</button>
+              </div>
+            </div>
+
+            <div class="chart-interactive-wrap" id="subs-chart-wrap">
+              <svg id="subs-chart-svg" viewBox="0 0 560 270" width="100%" height="270" role="img" aria-label="Gráfico de evolução de assinantes ativos"></svg>
+              <div id="subs-chart-tooltip" class="chart-tooltip" role="status" aria-hidden="true"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">Status de Entregas do Ciclo</h2>
+                <p class="card-sub">Distribuição logística dos 340 pacotes programados.</p>
+              </div>
+              <span class="badge badge-info badge-mono">340 pacotes</span>
+            </div>
+
+            <div class="stacked-bar" aria-label="Proporção de status de entregas">
+              <div style="width: 63%; background: var(--brand-primary);" title="Entregue 63%"></div>
+              <div style="width: 25%; background: var(--semantic-info);" title="Em trânsito 25%"></div>
+              <div style="width: 10%; background: var(--border-strong);" title="Em produção 10%"></div>
+              <div style="width: 2%; background: var(--semantic-danger);" title="Com bloqueio 2%"></div>
+            </div>
+
+            <div class="delivery-list">
+              <div class="delivery-row">
+                <span class="legend-key"><span class="legend-swatch" style="background: var(--brand-primary);"></span>Entregue ao assinante</span>
+                <span style="font-family: var(--font-mono); font-weight: 600;">214 <span style="color: var(--text-muted); font-weight: 400;">(63%)</span></span>
+              </div>
+              <div class="delivery-row">
+                <span class="legend-key"><span class="legend-swatch" style="background: var(--semantic-info);"></span>Em trânsito</span>
+                <span style="font-family: var(--font-mono); font-weight: 600;">86 <span style="color: var(--text-muted); font-weight: 400;">(25%)</span></span>
+              </div>
+              <div class="delivery-row">
+                <span class="legend-key"><span class="legend-swatch" style="background: var(--border-strong);"></span>Em separação e etiqueta</span>
+                <span style="font-family: var(--font-mono); font-weight: 600;">38 <span style="color: var(--text-muted); font-weight: 400;">(10%)</span></span>
+              </div>
+              <div class="delivery-row">
+                <span class="legend-key"><span class="legend-swatch" style="background: var(--semantic-danger);"></span>Aguardando insumo</span>
+                <span style="font-family: var(--font-mono); font-weight: 600; color: var(--semantic-danger-text);">2 <span style="color: var(--text-muted); font-weight: 400;">(2%)</span></span>
+              </div>
+            </div>
+
+            <div class="inline-alert">
+              <span>2 pacotes aguardam reposição de grão torrado.</span>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="openOrderDrawer('PED-2041')">Ver pedido</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- CAMADA 2: WIDGETS CUSTOMIZÁVEIS (Configurados em Configurações > Aparência) -->
+        <section aria-label="Módulos do painel">
+          <div class="widgets-grid" id="widgets-container"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Drawer de Inspeção -->
+  <dialog id="detail-drawer" class="sf-drawer" aria-labelledby="drawer-title">
+    <div style="display: flex; flex-direction: column; height: 100%;">
+      <div class="drawer-head">
+        <div>
+          <h3 id="drawer-title" class="card-title" style="font-size: 16px;">Detalhes</h3>
+          <p id="drawer-sub" class="card-sub"></p>
+        </div>
+        <button type="button" class="btn btn-ghost btn-sm" id="close-drawer">Fechar</button>
+      </div>
+      <div class="drawer-body" id="drawer-body" style="flex: 1; max-height: none;"></div>
+      <div class="drawer-foot">
+        <button type="button" class="btn btn-secondary btn-sm" id="cancel-drawer">Fechar</button>
+        <button type="button" class="btn btn-primary btn-sm" id="drawer-cta">Acompanhar em Produção</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    // Sincronização de Tema, Densidade e Preferências com Configurações
+    const rootEl = document.documentElement;
+    const THEME_KEY = 'subflow_theme_v1';
+    const DENSITY_KEY = 'subflow_density_v1';
+    const PLAN_MODE_KEY = 'subflow_plan_chart_mode_v1';
+    const STORAGE_KEY = 'subflow_overview_widgets_v2';
+
+    function applyTheme(theme) {
+      const resolved = theme === 'dark' ? 'dark' : 'light';
+      rootEl.setAttribute('data-theme', resolved);
+      const lbl = document.getElementById('quick-theme-label');
+      if (lbl) lbl.textContent = resolved === 'dark' ? 'Escuro' : 'Claro';
+      try { localStorage.setItem(THEME_KEY, resolved); } catch {}
+    }
+
+    function applyDensity(density) {
+      document.body.classList.toggle('density-compact', density === 'compact');
+    }
+
+    try {
+      applyTheme(localStorage.getItem(THEME_KEY) || 'light');
+      applyDensity(localStorage.getItem(DENSITY_KEY) || 'comfortable');
+    } catch {}
+
+    document.getElementById('quick-theme-btn').addEventListener('click', () => {
+      const next = rootEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+    });
+
+    // Colapsar sidebar & menu mobile
+    const appLayout = document.getElementById('app-layout');
+    const sidebarEl = document.getElementById('app-sidebar');
+    document.getElementById('btn-collapse').addEventListener('click', () => {
+      appLayout.classList.toggle('is-collapsed');
+    });
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+      sidebarEl.classList.toggle('is-open');
+    });
+
+    // Centro de Usuário & Notificações (Popovers)
+    const userTrigger = document.getElementById('user-menu-trigger');
+    const userPopover = document.getElementById('user-popover');
+    const notifTrigger = document.getElementById('notif-trigger');
+    const notifPopover = document.getElementById('notif-popover');
+
+    userTrigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      notifPopover.hidden = true;
+      notifTrigger.setAttribute('aria-expanded', 'false');
+      const willOpen = userPopover.hidden;
+      userPopover.hidden = !willOpen;
+      userTrigger.setAttribute('aria-expanded', String(willOpen));
+    });
+
+    notifTrigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      userPopover.hidden = true;
+      userTrigger.setAttribute('aria-expanded', 'false');
+      const willOpen = notifPopover.hidden;
+      notifPopover.hidden = !willOpen;
+      notifTrigger.setAttribute('aria-expanded', String(willOpen));
+    });
+
+    document.getElementById('notif-clear-btn').addEventListener('click', () => {
+      document.getElementById('notif-dot').style.display = 'none';
+      notifPopover.hidden = true;
+      notifTrigger.setAttribute('aria-expanded', 'false');
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!userPopover.hidden && !userPopover.contains(e.target) && !userTrigger.contains(e.target)) {
+        userPopover.hidden = true;
+        userTrigger.setAttribute('aria-expanded', 'false');
+      }
+      if (!notifPopover.hidden && !notifPopover.contains(e.target) && !notifTrigger.contains(e.target)) {
+        notifPopover.hidden = true;
+        notifTrigger.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    // Definição e persistência dos 6 Widgets Opcionais
+    const DEFAULT_WIDGETS = [
+      { id: 'satisfacao', title: 'Satisfação & Comentários', desc: 'Nota média do serviço e avaliações recentes dos assinantes', enabled: true },
+      { id: 'planos', title: 'Níveis de Assinatura (2 Tiers)', desc: 'Proporção em barra e rosca entre os níveis de assinatura do clube', enabled: true },
+      { id: 'split_financeiro', title: 'Resumo Financeiro (Split)', desc: 'Bruto, taxas de gateway/plataforma e ganho líquido', enabled: true },
+      { id: 'meios_pagamento', title: 'Meios de Pagamento', desc: 'Distribuição entre Cartão, Pix e Boleto', enabled: true },
+      { id: 'recuperacao', title: 'Cobranças em Recuperação', desc: 'Faturas em retentativa automática e valor recuperável', enabled: false },
+      { id: 'integracao', title: 'Saúde da Integração', desc: 'Checklist de Mercado Pago, API Key, Webhooks e Frete', enabled: false }
+    ];
+    let planChartMode = 'both';
+    try { planChartMode = localStorage.getItem(PLAN_MODE_KEY) || 'both'; } catch {}
+
+    window.setPlanChartMode = function (mode) {
+      planChartMode = mode;
+      try { localStorage.setItem(PLAN_MODE_KEY, mode); } catch {}
+      renderWidgets();
+    };
+
+    function loadWidgetState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_WIDGETS);
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed) || parsed.length !== DEFAULT_WIDGETS.length) return structuredClone(DEFAULT_WIDGETS);
+        return parsed;
+      } catch {
+        return structuredClone(DEFAULT_WIDGETS);
+      }
+    }
+
+    let widgetState = loadWidgetState();
+
+    function saveWidgetState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(widgetState));
+      } catch {
+        /* ignore storage restrictions */
+      }
+    }
+
+    function renderWidgetCard(id) {
+      if (id === 'satisfacao') {
+        return `
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <h3 class="card-title">Satisfação &amp; Comentários</h3>
+                <p class="card-sub">Avaliação média dos assinantes após o recebimento da caixa.</p>
+              </div>
+              <span class="badge badge-neutral badge-mono">128 notas</span>
+            </div>
+            <div class="rating-summary">
+              <div>
+                <div class="rating-score">4,8</div>
+                <div style="font-size: 11px; color: var(--text-muted); margin-top: 4px;">de 5,0</div>
+              </div>
+              <div class="rating-bars">
+                <div class="rating-bar-row"><span class="sf-mono-num">5★</span><div class="progress-track"><div class="progress-fill" style="width: 82%;"></div></div><span class="sf-mono-num">82%</span></div>
+                <div class="rating-bar-row"><span class="sf-mono-num">4★</span><div class="progress-track"><div class="progress-fill" style="width: 12%;"></div></div><span class="sf-mono-num">12%</span></div>
+                <div class="rating-bar-row"><span class="sf-mono-num">3★</span><div class="progress-track"><div class="progress-fill" style="width: 4%;"></div></div><span class="sf-mono-num">4%</span></div>
+                <div class="rating-bar-row"><span class="sf-mono-num">2★</span><div class="progress-track"><div class="progress-fill" style="width: 1%;"></div></div><span class="sf-mono-num">1%</span></div>
+                <div class="rating-bar-row"><span class="sf-mono-num">1★</span><div class="progress-track"><div class="progress-fill" style="width: 1%;"></div></div><span class="sf-mono-num">1%</span></div>
+              </div>
+            </div>
+            <div>
+              <div class="comment-item">
+                <div style="display:flex; justify-content:space-between; font-size:12px;">
+                  <strong>Marina S. · Café Especial</strong>
+                  <span class="badge badge-brand">Curadoria</span>
+                </div>
+                <p class="card-sub" style="color: var(--text-secondary);">Torra fresca e guia de extração muito claro. Chegou antes do prazo.</p>
+              </div>
+              <div class="comment-item">
+                <div style="display:flex; justify-content:space-between; font-size:12px;">
+                  <strong>Rafael C. · Edição Reserva</strong>
+                  <span class="badge badge-success">Embalagem</span>
+                </div>
+                <p class="card-sub" style="color: var(--text-secondary);">Caixa bem protegida e lacre intacto.</p>
+              </div>
+              <div class="comment-item">
+                <div style="display:flex; justify-content:space-between; font-size:12px;">
+                  <strong>Camila T. · Kit Moído</strong>
+                  <span class="badge badge-warning">Prazo</span>
+                </div>
+                <p class="card-sub" style="color: var(--text-secondary);">Café excelente, apenas a transportadora atrasou 1 dia na região.</p>
+              </div>
+            </div>
+          </article>
+        `;
+      }
+
+      if (id === 'split_financeiro') {
+        return `
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <h3 class="card-title">Resumo Financeiro (Split)</h3>
+                <p class="card-sub">Composição do faturamento bruto até o repasse líquido.</p>
+              </div>
+              <span class="badge badge-success badge-mono">86% líquido</span>
+            </div>
+            <div style="display:flex; align-items:baseline; justify-content:space-between;">
+              <div class="kpi-value">R$ 40.570,00</div>
+              <span style="font-size:12px; color:var(--text-muted);">Faturamento bruto</span>
+            </div>
+            <div class="split-bar">
+              <div style="width: 86%; background: var(--brand-primary);"></div>
+              <div style="width: 10%; background: var(--text-muted);"></div>
+              <div style="width: 4%; background: var(--semantic-info);"></div>
+            </div>
+            <div class="split-cols">
+              <div>
+                <div class="card-sub">Líquido Parceiro</div>
+                <div style="font-family:var(--font-mono); font-weight:600; color:var(--brand-text); margin-top:2px;">R$ 34.890,20</div>
+              </div>
+              <div>
+                <div class="card-sub">Taxa SubFlow (10%)</div>
+                <div style="font-family:var(--font-mono); font-weight:600; margin-top:2px;">R$ 4.057,00</div>
+              </div>
+              <div>
+                <div class="card-sub">Taxa Gateway (4%)</div>
+                <div style="font-family:var(--font-mono); font-weight:600; margin-top:2px;">R$ 1.622,80</div>
+              </div>
+            </div>
+          </article>
+        `;
+      }
+
+      if (id === 'meios_pagamento') {
+        return `
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <h3 class="card-title">Meios de Pagamento</h3>
+                <p class="card-sub">Participação nas cobranças aprovadas do ciclo.</p>
+              </div>
+              <span class="badge badge-neutral badge-mono">340 cobranças</span>
+            </div>
+            <div class="donut-wrap">
+              <svg viewBox="0 0 140 140" width="132" height="132" role="img" aria-label="Distribuição por meio de pagamento">
+                <circle cx="70" cy="70" r="52" fill="none" stroke="var(--bg-subtle)" stroke-width="18" />
+                <circle cx="70" cy="70" r="52" fill="none" stroke="var(--brand-primary)" stroke-width="18" stroke-dasharray="202.5 326.7" transform="rotate(-90 70 70)" />
+                <circle cx="70" cy="70" r="52" fill="none" stroke="var(--semantic-success)" stroke-width="18" stroke-dasharray="91.5 326.7" stroke-dashoffset="-202.5" transform="rotate(-90 70 70)" />
+                <circle cx="70" cy="70" r="52" fill="none" stroke="var(--semantic-warning)" stroke-width="18" stroke-dasharray="32.7 326.7" stroke-dashoffset="-294" transform="rotate(-90 70 70)" />
+                <text x="70" y="67" text-anchor="middle" font-family="var(--font-mono)" font-size="16" font-weight="700" fill="var(--text-primary)">340</text>
+                <text x="70" y="83" text-anchor="middle" font-size="10" fill="var(--text-muted)">aprovadas</text>
+              </svg>
+              <div style="flex:1; min-width:170px; display:flex; flex-direction:column; gap:10px;">
+                <div class="delivery-row"><span class="legend-key"><span class="legend-swatch" style="background:var(--brand-primary);"></span>Cartão de Crédito</span><span class="sf-mono-num" style="font-weight:600;">62%</span></div>
+                <div class="delivery-row"><span class="legend-key"><span class="legend-swatch" style="background:var(--semantic-success);"></span>Pix Recorrente</span><span class="sf-mono-num" style="font-weight:600;">28%</span></div>
+                <div class="delivery-row"><span class="legend-key"><span class="legend-swatch" style="background:var(--semantic-warning);"></span>Boleto Bancário</span><span class="sf-mono-num" style="font-weight:600;">10%</span></div>
+              </div>
+            </div>
+          </article>
+        `;
+      }
+
+      if (id === 'recuperacao') {
+        return `
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <h3 class="card-title">Cobranças em Recuperação</h3>
+                <p class="card-sub">Faturas em retentativa automática (1, 3 e 7 dias após a falha).</p>
+              </div>
+              <span class="badge badge-warning badge-mono">R$ 374,70</span>
+            </div>
+            <div>
+              <div class="list-row is-clickable" onclick="openOrderDrawer('PED-2043')">
+                <div><strong>Juliana M.</strong><div class="card-sub">Clube Café Especial · Próxima tentativa amanhã</div></div>
+                <div style="text-align:right;"><span class="badge badge-warning"><span class="badge-dot"></span>Em retentativa</span><div class="sf-mono-num" style="font-size:12px; margin-top:2px;">R$ 114,90</div></div>
+              </div>
+              <div class="list-row is-clickable" onclick="openOrderDrawer('PED-2043')">
+                <div><strong>Bruno A.</strong><div class="card-sub">Edição Reserva · Link Pix enviado</div></div>
+                <div style="text-align:right;"><span class="badge badge-warning"><span class="badge-dot"></span>Em retentativa</span><div class="sf-mono-num" style="font-size:12px; margin-top:2px;">R$ 144,90</div></div>
+              </div>
+              <div class="list-row is-clickable" onclick="openOrderDrawer('PED-2043')">
+                <div><strong>Fernanda L.</strong><div class="card-sub">Clube Café Especial · Cartão expirado</div></div>
+                <div style="text-align:right;"><span class="badge badge-danger"><span class="badge-dot"></span>Ação cliente</span><div class="sf-mono-num" style="font-size:12px; margin-top:2px;">R$ 114,90</div></div>
+              </div>
+            </div>
+          </article>
+        `;
+      }
+
+      if (id === 'planos') {
+        const showBar = planChartMode === 'both' || planChartMode === 'bar';
+        const showDonut = planChartMode === 'both' || planChartMode === 'donut';
+        return `
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <h3 class="card-title">Níveis de Assinatura (2 Tiers)</h3>
+                <p class="card-sub">Participação percentual e separação do total por nível.</p>
+              </div>
+              <div class="seg-control" role="group" aria-label="Formato do gráfico de níveis">
+                <button type="button" class="seg-control-btn" aria-pressed="${planChartMode === 'both'}" onclick="setPlanChartMode('both')">Ambos</button>
+                <button type="button" class="seg-control-btn" aria-pressed="${planChartMode === 'bar'}" onclick="setPlanChartMode('bar')">Barra</button>
+                <button type="button" class="seg-control-btn" aria-pressed="${planChartMode === 'donut'}" onclick="setPlanChartMode('donut')">Rosca</button>
+              </div>
+            </div>
+
+            <div class="${planChartMode === 'both' ? 'tier-grid' : ''}">
+              ${showBar ? `
+              <div style="display:flex; flex-direction:column; gap:12px;">
+                <div class="stacked-bar" style="height:10px;" aria-label="Proporção entre os dois níveis">
+                  <div style="width: 65.9%; background: var(--brand-primary);" title="Nível Essencial: 65,9%"></div>
+                  <div style="width: 34.1%; background: var(--semantic-info);" title="Nível Reserva: 34,1%"></div>
+                </div>
+                <div>
+                  <div style="display:flex; justify-content:space-between; font-size:12.5px; margin-bottom:4px;">
+                    <span class="legend-key"><span class="legend-swatch" style="background:var(--brand-primary);"></span><strong>Nível 1 · Essencial</strong></span>
+                    <span class="sf-mono-num"><strong>65,9%</strong> <span style="color:var(--text-muted);">(224)</span></span>
+                  </div>
+                  <div class="progress-track"><div class="progress-fill" style="width: 65.9%;"></div></div>
+                </div>
+                <div>
+                  <div style="display:flex; justify-content:space-between; font-size:12.5px; margin-bottom:4px;">
+                    <span class="legend-key"><span class="legend-swatch" style="background:var(--semantic-info);"></span><strong>Nível 2 · Reserva</strong></span>
+                    <span class="sf-mono-num"><strong>34,1%</strong> <span style="color:var(--text-muted);">(116)</span></span>
+                  </div>
+                  <div class="progress-track"><div class="progress-fill" style="width: 34.1%; background: var(--semantic-info);"></div></div>
+                </div>
+              </div>
+              ` : ''}
+
+              ${showDonut ? `
+              <div class="tier-donut-box">
+                <svg viewBox="0 0 112 112" width="112" height="112" role="img" aria-label="Rosca de separação por nível de assinatura">
+                  <circle cx="56" cy="56" r="42" fill="none" stroke="var(--bg-subtle)" stroke-width="14" />
+                  <circle cx="56" cy="56" r="42" fill="none" stroke="var(--brand-primary)" stroke-width="14" stroke-dasharray="173.9 263.89" transform="rotate(-90 56 56)" />
+                  <circle cx="56" cy="56" r="42" fill="none" stroke="var(--semantic-info)" stroke-width="14" stroke-dasharray="90.0 263.89" stroke-dashoffset="-173.9" transform="rotate(-90 56 56)" />
+                  <text x="56" y="54" text-anchor="middle" font-family="var(--font-mono)" font-size="14" font-weight="700" fill="var(--text-primary)">340</text>
+                  <text x="56" y="68" text-anchor="middle" font-size="9.5" fill="var(--text-muted)">ativos</text>
+                </svg>
+                ${planChartMode === 'donut' ? `
+                <div style="flex:1; min-width:160px; display:flex; flex-direction:column; gap:8px;">
+                  <div class="delivery-row"><span class="legend-key"><span class="legend-swatch" style="background:var(--brand-primary);"></span>Nível 1 · Essencial</span><span class="sf-mono-num"><strong>224</strong> (65,9%)</span></div>
+                  <div class="delivery-row"><span class="legend-key"><span class="legend-swatch" style="background:var(--semantic-info);"></span>Nível 2 · Reserva</span><span class="sf-mono-num"><strong>116</strong> (34,1%)</span></div>
+                </div>
+                ` : ''}
+              </div>
+              ` : ''}
+            </div>
+            <div class="tier-metrics-grid">
+              <div class="tier-metric-box">
+                <div style="display:flex; align-items:center; justify-content:space-between; font-size:12.5px;">
+                  <span class="legend-key"><span class="legend-swatch" style="background:var(--brand-primary);"></span><strong>Essencial</strong></span>
+                  <span class="sf-mono-num" style="font-size:11.5px; color:var(--text-muted);">R$ 99,90/mês</span>
+                </div>
+                <div class="tier-metric-meta">
+                  <span>Receita bruta</span>
+                  <strong class="sf-mono-num">R$ 22.377,60</strong>
+                </div>
+                <div class="tier-metric-meta">
+                  <span>Retenção</span>
+                  <strong class="sf-mono-num" style="color:var(--semantic-success-text);">95,4%</strong>
+                </div>
+              </div>
+              <div class="tier-metric-box">
+                <div style="display:flex; align-items:center; justify-content:space-between; font-size:12.5px;">
+                  <span class="legend-key"><span class="legend-swatch" style="background:var(--semantic-info);"></span><strong>Reserva</strong></span>
+                  <span class="sf-mono-num" style="font-size:11.5px; color:var(--text-muted);">R$ 156,80/mês</span>
+                </div>
+                <div class="tier-metric-meta">
+                  <span>Receita bruta</span>
+                  <strong class="sf-mono-num">R$ 18.192,40</strong>
+                </div>
+                <div class="tier-metric-meta">
+                  <span>Retenção</span>
+                  <strong class="sf-mono-num" style="color:var(--semantic-success-text);">97,8%</strong>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }
+
+      return `
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h3 class="card-title">Saúde da Integração</h3>
+              <p class="card-sub">Conexões ativas com checkout externo e provedores.</p>
+            </div>
+            <span class="badge badge-success"><span class="badge-dot"></span>Operacional</span>
+          </div>
+          <div>
+            <div class="list-row"><span>Mercado Pago Split OAuth</span><span class="badge badge-success">Conectado</span></div>
+            <div class="list-row"><span>Chave de API Produção</span><span class="badge badge-success">Ativa</span></div>
+            <div class="list-row"><span>Webhooks de Assinatura</span><span class="badge badge-success badge-mono">99,8%</span></div>
+            <div class="list-row"><span>Cotação e Etiquetas</span><span class="badge badge-brand">Melhor Envio</span></div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderWidgets() {
+      const container = document.getElementById('widgets-container');
+      const active = widgetState.filter((w) => w.enabled);
+
+      // Sincroniza item "Avaliações & Satisfação" na sidebar
+      const reviewsEnabled = widgetState.some((w) => w.id === 'satisfacao' && w.enabled);
+      document.getElementById('nav-reviews').hidden = !reviewsEnabled;
+
+      if (active.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <div style="font-family:var(--font-display); font-weight:700; font-size:15px;">Nenhum módulo opcional ativo</div>
+            <p class="card-sub" style="max-width:42ch;">Os indicadores essenciais e a evolução de assinaturas permanecem fixos acima. Você pode ativar módulos em Configurações.</p>
+            <a href="./configuracoes.html#painel" class="btn btn-primary btn-sm">Configurar módulos</a>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = active.map((w) => renderWidgetCard(w.id)).join('');
+    }
+
+    // Drawer de inspeção rápida
+    const detailDrawer = document.getElementById('detail-drawer');
+    window.openOrderDrawer = function (orderId) {
+      const isRecovery = orderId === 'PED-2043';
+      document.getElementById('drawer-title').textContent = orderId;
+      document.getElementById('drawer-sub').textContent = isRecovery ? 'Cobrança em retentativa · Clube Café Especial' : 'Bloqueio de estoque · Clube Café Especial';
+      document.getElementById('drawer-body').innerHTML = isRecovery
+        ? `
+          <span class="badge badge-warning"><span class="badge-dot"></span>Em retentativa</span>
+          <p class="card-sub" style="font-size:13px; color:var(--text-secondary);">Tentativa inicial no cartão recusada. Próxima tentativa programada para daqui a 3 dias com envio paralelo de link Pix.</p>
+          <div class="list-row"><span>Valor da fatura</span><strong class="sf-mono-num">R$ 114,90</strong></div>
+          <div class="list-row"><span>Ciclo</span><strong class="sf-mono-num">12/2026</strong></div>
+        `
+        : `
+          <span class="badge badge-danger"><span class="badge-dot"></span>Aguardando insumo</span>
+          <p class="card-sub" style="font-size:13px; color:var(--text-secondary);">O item "Grão Torra Média 250g" atingiu saldo zero. Assim que a reposição for registrada, a etiqueta será liberada.</p>
+          <div class="list-row"><span>Assinante</span><strong>Marina S. · São Paulo/SP</strong></div>
+          <div class="list-row"><span>Pagamento</span><span class="badge badge-success">Pago via Pix</span></div>
+        `;
+      detailDrawer.showModal();
+    };
+
+    document.getElementById('close-drawer').addEventListener('click', () => detailDrawer.close());
+    document.getElementById('cancel-drawer').addEventListener('click', () => detailDrawer.close());
+    document.getElementById('drawer-cta').addEventListener('click', () => detailDrawer.close());
+    detailDrawer.addEventListener('click', (e) => {
+      if (e.target === detailDrawer) detailDrawer.close();
+    });
+
+    // Gráfico dinâmico de Evolução de Assinaturas (6 filtros, iniciando em Últimos 30 dias)
+    const SUBS_RANGES = {
+      day: {
+        sub: 'Últimas 24 horas · Passe o mouse nos pontos para ver ganhos e perdas.',
+        gained: '+4 novas',
+        lost: '-1 saída',
+        minY: 332,
+        maxY: 344,
+        points: [
+          { short: '00h', label: '00h · Hoje', total: 337, gained: 0, lost: 0, prev: 337 },
+          { short: '04h', label: '04h · Hoje', total: 337, gained: 1, lost: 1, prev: 337 },
+          { short: '08h', label: '08h · Hoje', total: 338, gained: 1, lost: 0, prev: 337 },
+          { short: '12h', label: '12h · Hoje', total: 339, gained: 1, lost: 0, prev: 338 },
+          { short: '16h', label: '16h · Hoje', total: 339, gained: 0, lost: 0, prev: 339 },
+          { short: '20h', label: '20h · Hoje', total: 340, gained: 1, lost: 0, prev: 339 }
+        ]
+      },
+      week: {
+        sub: 'Últimos 7 dias · Passe o mouse nos pontos para ver ganhos e perdas.',
+        gained: '+9 novas',
+        lost: '-2 saídas',
+        minY: 330,
+        maxY: 344,
+        points: [
+          { short: 'Seg', label: 'Segunda-feira', total: 333, gained: 1, lost: 0, prev: 332 },
+          { short: 'Ter', label: 'Terça-feira', total: 334, gained: 2, lost: 1, prev: 333 },
+          { short: 'Qua', label: 'Quarta-feira', total: 336, gained: 2, lost: 0, prev: 334 },
+          { short: 'Qui', label: 'Quinta-feira', total: 337, gained: 1, lost: 0, prev: 336 },
+          { short: 'Sex', label: 'Sexta-feira', total: 338, gained: 2, lost: 1, prev: 337 },
+          { short: 'Sáb', label: 'Sábado', total: 339, gained: 1, lost: 0, prev: 338 },
+          { short: 'Dom', label: 'Domingo', total: 340, gained: 1, lost: 0, prev: 339 }
+        ]
+      },
+      month: {
+        sub: 'Últimos 30 dias · Passe o mouse nos pontos para ver ganhos e perdas.',
+        gained: '+24 novas',
+        lost: '-5 saídas',
+        minY: 315,
+        maxY: 345,
+        points: [
+          { short: '11/11', label: '11 Nov · Semana 1', total: 321, gained: 4, lost: 1, prev: 318 },
+          { short: '18/11', label: '18 Nov · Semana 2', total: 326, gained: 6, lost: 1, prev: 321 },
+          { short: '25/11', label: '25 Nov · Semana 3', total: 330, gained: 5, lost: 1, prev: 326 },
+          { short: '02/12', label: '02 Dez · Semana 4', total: 335, gained: 6, lost: 1, prev: 330 },
+          { short: '06/12', label: '06 Dez · Semana 5', total: 337, gained: 3, lost: 1, prev: 335 },
+          { short: '10/12', label: '10 Dez · Hoje', total: 340, gained: 4, lost: 1, prev: 337 }
+        ]
+      },
+      '3m': {
+        sub: 'Últimos 3 meses · Passe o mouse nos pontos para ver ganhos e perdas.',
+        gained: '+62 novas',
+        lost: '-13 saídas',
+        minY: 280,
+        maxY: 350,
+        points: [
+          { short: 'Out (1ª)', label: 'Outubro · Quinzena 1', total: 298, gained: 10, lost: 2, prev: 290 },
+          { short: 'Out (2ª)', label: 'Outubro · Quinzena 2', total: 307, gained: 11, lost: 2, prev: 298 },
+          { short: 'Nov (1ª)', label: 'Novembro · Quinzena 1', total: 314, gained: 9, lost: 2, prev: 307 },
+          { short: 'Nov (2ª)', label: 'Novembro · Quinzena 2', total: 321, gained: 9, lost: 2, prev: 314 },
+          { short: 'Dez (1ª)', label: 'Dezembro · Quinzena 1', total: 332, gained: 13, lost: 2, prev: 321 },
+          { short: 'Dez (2ª)', label: 'Dezembro · Atual', total: 340, gained: 10, lost: 3, prev: 332 }
+        ]
+      },
+      '6m': {
+        sub: 'Últimos 6 meses · Passe o mouse nos pontos para ver ganhos e perdas.',
+        gained: '+118 novas',
+        lost: '-24 saídas',
+        minY: 240,
+        maxY: 360,
+        points: [
+          { short: 'Jul', label: 'Julho 2026', total: 262, gained: 19, lost: 3, prev: 246 },
+          { short: 'Ago', label: 'Agosto 2026', total: 276, gained: 18, lost: 4, prev: 262 },
+          { short: 'Set', label: 'Setembro 2026', total: 291, gained: 19, lost: 4, prev: 276 },
+          { short: 'Out', label: 'Outubro 2026', total: 307, gained: 20, lost: 4, prev: 291 },
+          { short: 'Nov', label: 'Novembro 2026', total: 321, gained: 18, lost: 4, prev: 307 },
+          { short: 'Dez', label: 'Dezembro 2026', total: 340, gained: 24, lost: 5, prev: 321 }
+        ]
+      },
+      '1y': {
+        sub: 'Último ano (12 meses) · Passe o mouse nos pontos para ver ganhos e perdas.',
+        gained: '+214 novas',
+        lost: '-44 saídas',
+        minY: 160,
+        maxY: 360,
+        points: [
+          { short: 'Jan/Fev', label: 'Jan–Fev 2026', total: 184, gained: 26, lost: 6, prev: 164 },
+          { short: 'Mar/Abr', label: 'Mar–Abr 2026', total: 212, gained: 35, lost: 7, prev: 184 },
+          { short: 'Mai/Jun', label: 'Mai–Jun 2026', total: 246, gained: 41, lost: 7, prev: 212 },
+          { short: 'Jul/Ago', label: 'Jul–Ago 2026', total: 276, gained: 37, lost: 7, prev: 246 },
+          { short: 'Set/Out', label: 'Set–Out 2026', total: 307, gained: 39, lost: 8, prev: 276 },
+          { short: 'Nov/Dez', label: 'Nov–Dez 2026', total: 340, gained: 42, lost: 9, prev: 307 }
+        ]
+      }
+    };
+
+    const chartWrap = document.getElementById('subs-chart-wrap');
+    const chartSvg = document.getElementById('subs-chart-svg');
+    const chartTooltip = document.getElementById('subs-chart-tooltip');
+    let activeSeries = [];
+
+    function showChartTooltip(idx) {
+      const d = activeSeries[idx];
+      if (!d) return;
+      const net = d.gained - d.lost;
+      const netSign = net >= 0 ? '+' : '';
+      const pct = ((net / d.prev) * 100).toFixed(1).replace('.', ',');
+
+      chartSvg.querySelectorAll('.chart-guide-line').forEach((line) => {
+        const isCurrent = Number(line.dataset.idx) === idx;
+        line.setAttribute('stroke', isCurrent ? 'var(--brand-primary)' : 'var(--border-subtle)');
+        line.setAttribute('stroke-width', isCurrent ? '1.4' : '1');
+      });
+
+      chartTooltip.innerHTML = `
+        <div class="chart-tooltip-title">
+          <span>${d.label}</span>
+          <span class="chart-tooltip-val">${d.total} ativos</span>
+        </div>
+        <div class="chart-tooltip-row">
+          <span>Ganhou vs. anterior</span>
+          <span class="chart-tooltip-val" style="color: var(--semantic-success-text);">+${d.gained}</span>
+        </div>
+        <div class="chart-tooltip-row">
+          <span>Perdeu vs. anterior</span>
+          <span class="chart-tooltip-val" style="color: var(--semantic-danger-text);">-${d.lost}</span>
+        </div>
+        <div class="chart-tooltip-row" style="border-top: 1px solid var(--border-subtle); margin-top: 4px; padding-top: 4px;">
+          <span>Saldo líquido</span>
+          <span class="chart-tooltip-val" style="color: var(--brand-text);">${netSign}${net} (${netSign}${pct}%)</span>
+        </div>
+      `;
+
+      chartTooltip.style.left = `${(d.cx / 560) * 100}%`;
+      chartTooltip.style.top = `${(d.cy / 270) * 100}%`;
+      chartTooltip.classList.remove('align-left', 'align-right');
+      if (idx === 0) chartTooltip.classList.add('align-left');
+      if (idx === activeSeries.length - 1) chartTooltip.classList.add('align-right');
+      chartTooltip.classList.add('is-visible');
+      chartTooltip.setAttribute('aria-hidden', 'false');
+    }
+
+    function hideChartTooltip() {
+      chartTooltip.classList.remove('is-visible');
+      chartTooltip.setAttribute('aria-hidden', 'true');
+      chartSvg.querySelectorAll('.chart-guide-line').forEach((line) => {
+        line.setAttribute('stroke', 'var(--border-subtle)');
+        line.setAttribute('stroke-width', '1');
+      });
+    }
+
+    function renderSubsChart(rangeKey) {
+      const cfg = SUBS_RANGES[rangeKey] || SUBS_RANGES.month;
+
+      document.querySelectorAll('#subs-range-control .seg-control-btn').forEach((btn) => {
+        btn.setAttribute('aria-pressed', String(btn.dataset.range === rangeKey));
+      });
+
+      const n = cfg.points.length;
+      const startX = 58;
+      const endX = 526;
+      const topY = 30;
+      const bottomY = 228;
+      const spanY = cfg.maxY - cfg.minY;
+
+      activeSeries = cfg.points.map((pt, i) => {
+        const cx = Math.round(startX + (i * (endX - startX)) / (n - 1));
+        const cy = Math.round(bottomY - ((pt.total - cfg.minY) / spanY) * (bottomY - topY));
+        return { ...pt, cx, cy };
+      });
+
+      const yTicks = [0, 0.33, 0.66, 1].map((t) => ({
+        y: Math.round(bottomY - t * (bottomY - topY)),
+        val: Math.round(cfg.minY + t * spanY)
+      }));
+
+      const polyPoints = activeSeries.map((p) => `${p.cx},${p.cy}`).join(' ');
+      const areaPoints = `${polyPoints} ${activeSeries[n - 1].cx},${bottomY} ${activeSeries[0].cx},${bottomY}`;
+
+      chartSvg.innerHTML = `
+        ${yTicks.map((t, idx) => `
+          <line x1="36" y1="${t.y}" x2="544" y2="${t.y}" stroke="var(--border-subtle)" ${idx === 0 ? '' : 'stroke-dasharray="3 3"'} stroke-width="1" />
+          <text x="6" y="${t.y + 4}" font-size="10.5" fill="var(--text-muted)">${t.val}</text>
+        `).join('')}
+
+        ${activeSeries.map((p, i) => `
+          <line class="chart-guide-line" data-idx="${i}" x1="${p.cx}" y1="${topY}" x2="${p.cx}" y2="${bottomY}" stroke="var(--border-subtle)" stroke-dasharray="3 3" stroke-width="1" />
+        `).join('')}
+
+        <polygon points="${areaPoints}" fill="var(--brand-primary)" fill-opacity="0.10" />
+        <polyline points="${polyPoints}" fill="none" stroke="var(--brand-primary)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+
+        ${activeSeries.map((p, i) => {
+          const isLast = i === n - 1;
+          return `
+            <g class="chart-point-group" data-idx="${i}" tabindex="0">
+              <text x="${p.cx}" y="${p.cy - 13}" font-family="var(--font-mono)" font-size="11.5" font-weight="${isLast ? '700' : '600'}" fill="${isLast ? 'var(--brand-text)' : 'var(--text-primary)'}" text-anchor="middle">${p.total}</text>
+              <circle cx="${p.cx}" cy="${p.cy}" r="${isLast ? '4.5' : '4'}" fill="${isLast ? 'var(--brand-primary)' : 'var(--bg-surface)'}" ${isLast ? '' : 'stroke="var(--brand-primary)" stroke-width="2"'} />
+              <circle cx="${p.cx}" cy="${p.cy}" r="18" fill="transparent" />
+            </g>
+            <text x="${p.cx}" y="252" font-size="11.5" fill="${isLast ? 'var(--text-primary)' : 'var(--text-muted)'}" font-weight="${isLast ? '600' : '400'}" text-anchor="middle">${p.short}</text>
+          `;
+        }).join('')}
+      `;
+
+      chartSvg.querySelectorAll('.chart-point-group').forEach((grp) => {
+        const idx = Number(grp.dataset.idx);
+        grp.addEventListener('mouseenter', () => showChartTooltip(idx));
+        grp.addEventListener('focus', () => showChartTooltip(idx));
+        grp.addEventListener('mouseleave', hideChartTooltip);
+        grp.addEventListener('blur', hideChartTooltip);
+      });
+      hideChartTooltip();
+    }
+
+    document.querySelectorAll('#subs-range-control .seg-control-btn').forEach((btn) => {
+      btn.addEventListener('click', () => renderSubsChart(btn.dataset.range));
+    });
+    chartWrap.addEventListener('mouseleave', hideChartTooltip);
+
+    // Render inicial (começando nos Últimos 30 dias = 'month')
+    renderSubsChart('month');
+    renderWidgets();
+  </script>
+</body>
+</html>

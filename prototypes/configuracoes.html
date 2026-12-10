@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SubFlow — Configurações</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../brand/tokens.css" />
+  <link rel="stylesheet" href="../brand/global.css" />
+  <style>
+    /* Ajustes específicos da página Configurações */
+    .content-wrap { max-width: 1120px; }
+    .card { gap: var(--space-4); }
+    .card-title { font-size: 15px; }
+    .card-sub { font-size: 12.5px; }
+
+    /* Navegação em Blocos + Sub-menu com salto direto */
+    .settings-shell { display: grid; grid-template-columns: 204px 1fr; gap: var(--space-6); align-items: start; }
+    .settings-nav { display: flex; flex-direction: column; gap: 10px; position: sticky; top: 24px; }
+
+    .settings-block-group { display: flex; flex-direction: column; gap: 2px; }
+
+    .settings-block-btn {
+      display: flex; align-items: center; justify-content: space-between;
+      width: 100%; text-align: left; padding: 7px 10px; border-radius: var(--radius-sm);
+      border: none; background: transparent; font-family: inherit; font-size: 13px; font-weight: 600;
+      color: var(--text-primary); cursor: pointer;
+    }
+    .settings-block-btn:hover { background-color: var(--bg-subtle); }
+    .settings-block-btn.is-active { background-color: var(--brand-soft); color: var(--brand-text); }
+
+    .settings-subnav {
+      display: flex; flex-direction: column; gap: 2px;
+      margin-left: 12px; padding-left: 10px; border-left: 1px solid var(--border-subtle);
+    }
+
+    .settings-sub-btn {
+      display: block; width: 100%; text-align: left; padding: 5px 8px; border-radius: var(--radius-xs);
+      border: none; background: transparent; font-family: inherit; font-size: 12.5px; font-weight: 500;
+      color: var(--text-muted); cursor: pointer;
+    }
+    .settings-sub-btn:hover { color: var(--text-primary); background-color: var(--bg-subtle); }
+    .settings-sub-btn.is-active { color: var(--brand-text); font-weight: 600; }
+
+    /* Blocos-Página */
+    .settings-block-page { display: none; flex-direction: column; gap: var(--space-5); }
+    .settings-block-page.is-active { display: flex; }
+
+    .anchor-section {
+      scroll-margin-top: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+    }
+
+    .section-divider-title {
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin: 4px 0 -4px;
+    }
+
+    .anchor-section.is-highlighted > .card:first-of-type {
+      border-color: var(--brand-primary);
+      box-shadow: var(--focus-ring);
+    }
+
+    @media (max-width: 900px) {
+      .settings-shell { grid-template-columns: 1fr; }
+      .settings-nav { position: static; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-layout" id="app-layout">
+    <!-- Sidebar Esquerda -->
+    <aside class="sidebar" id="app-sidebar">
+      <div class="sidebar-top">
+        <div class="sidebar-brand">
+          <a href="./visao-geral.html" class="sidebar-brand-link" title="SubFlow">
+            <svg viewBox="0 0 32 32" width="22" height="22" fill="none" aria-hidden="true">
+              <path d="M5 10.5C5 7.46243 7.46243 5 10.5 5H24.5C25.8807 5 27 6.11929 27 7.5V10C27 11.3807 25.8807 12.5 24.5 12.5H12.5C11.1193 12.5 10 13.6193 10 15V15.5H7.5C6.11929 15.5 5 14.3807 5 13V10.5Z" fill="#6D28D9" />
+              <path d="M27 21.5C27 24.5376 24.5376 27 21.5 27H7.5C6.11929 27 5 25.8807 5 24.5V22C5 20.6193 6.11929 19.5 7.5 19.5H19.5C20.8807 19.5 22 18.3807 22 17V16.5H24.5C25.8807 16.5 27 17.6193 27 19V21.5Z" fill="currentColor" />
+              <rect x="13" y="13.5" width="6" height="5" rx="1.5" fill="#6D28D9" />
+            </svg>
+            <span class="sidebar-brand-name">SubFlow</span>
+          </a>
+          <button type="button" class="collapse-btn" id="btn-collapse" title="Recolher menu" aria-label="Recolher menu">
+            <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="10 3 5 8 10 13" /></svg>
+          </button>
+        </div>
+
+        <div class="workspace-chip">
+          <div class="workspace-avatar">CR</div>
+          <div class="workspace-meta" style="min-width: 0;">
+            <div style="font-size: 12.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Café Raiz Clube</div>
+            <div style="font-size: 11px; color: var(--text-muted);">Parceiro</div>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav" aria-label="Navegação principal">
+          <div class="nav-group">
+            <div class="nav-group-label">Operação</div>
+            <a href="./visao-geral.html" class="nav-item">
+              <span class="nav-item-left">
+                <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="5" height="5" rx="1" /><rect x="9" y="2" width="5" height="5" rx="1" /><rect x="2" y="9" width="5" height="5" rx="1" /><rect x="9" y="9" width="5" height="5" rx="1" /></svg>
+                <span class="nav-label">Visão Geral</span>
+              </span>
+            </a>
+            <button type="button" class="nav-item">
+              <span class="nav-item-left">
+                <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="6" cy="5" r="2.5" /><path d="M2 13.5c0-2.2 1.8-3.5 4-3.5s4 1.3 4 3.5" /><circle cx="11.5" cy="5.5" r="1.8" /><path d="M11.5 9.5c1.5 0 2.8.9 2.8 2.5" /></svg>
+                <span class="nav-label">Assinantes</span>
+              </span>
+            </button>
+            <button type="button" class="nav-item">
+              <span class="nav-item-left">
+                <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2.5 5.2L8 2.5l5.5 2.7v5.6L8 13.5l-5.5-2.7V5.2z" /><path d="M2.5 5.2L8 8l5.5-2.8M8 8v5.5" /></svg>
+                <span class="nav-label">Entregas</span>
+              </span>
+            </button>
+            <button type="button" class="nav-item" id="nav-reviews">
+              <span class="nav-item-left">
+                <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="8 2 9.9 5.8 14 6.4 11 9.3 11.7 13.4 8 11.5 4.3 13.4 5 9.3 2 6.4 6.1 5.8 8 2" /></svg>
+                <span class="nav-label">Avaliações</span>
+              </span>
+            </button>
+          </div>
+
+          <div class="nav-group">
+            <div class="nav-group-label">Gestão</div>
+            <button type="button" class="nav-item">
+              <span class="nav-item-left">
+                <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3.5" width="12" height="9" rx="1.5" /><line x1="2" y1="6.5" x2="14" y2="6.5" /></svg>
+                <span class="nav-label">Financeiro</span>
+              </span>
+            </button>
+            <button type="button" class="nav-item">
+              <span class="nav-item-left">
+                <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="4.5" cy="8" r="2.2" /><circle cx="11.5" cy="4.5" r="2" /><circle cx="11.5" cy="11.5" r="2" /><line x1="6.5" y1="7" x2="9.6" y2="5.3" /><line x1="6.5" y1="9" x2="9.6" y2="10.7" /></svg>
+                <span class="nav-label">Integrações</span>
+              </span>
+            </button>
+          </div>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="status-line">
+          <span class="status-dot"></span>
+          <span class="status-text">Split ativo</span>
+        </div>
+
+        <button type="button" class="nav-item" id="notif-trigger" aria-expanded="false" aria-haspopup="true">
+          <span class="nav-item-left">
+            <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5.8a4 4 0 1 0-8 0c0 4.2-1.5 5.4-1.5 5.4h11S12 10 12 5.8z" /><path d="M6.8 13.5a1.4 1.4 0 0 0 2.4 0" /></svg>
+            <span class="nav-label">Notificações</span>
+          </span>
+          <span class="notif-dot" id="notif-dot" title="Novas notificações"></span>
+        </button>
+
+        <a href="./configuracoes.html" class="nav-item is-active">
+          <span class="nav-item-left">
+            <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="2.2" /><path d="M8 2.2v1.3M8 12.5v1.3M2.2 8h1.3M12.5 8h1.3M3.9 3.9l.9.9M11.2 11.2l.9.9M12.1 3.9l-.9.9M4.8 11.2l-.9.9" /></svg>
+            <span class="nav-label">Configurações</span>
+          </span>
+        </a>
+
+        <div class="notif-popover" id="notif-popover" hidden>
+          <div class="notif-head">
+            <strong>Notificações</strong>
+            <button type="button" class="btn btn-ghost btn-sm" style="height: 26px; padding: 0 8px; font-size: 11.5px;" id="notif-clear-btn">Marcar como lidas</button>
+          </div>
+          <div class="notif-list">
+            <div><div class="notif-cat-title">Estoque</div><div class="notif-item">2 pedidos bloqueados por falta de grão torrado.</div></div>
+            <div><div class="notif-cat-title">Entregas</div><div class="notif-item">14 etiquetas prontas para emissão no ciclo.</div></div>
+            <div><div class="notif-cat-title">Novos pedidos</div><div class="notif-item">4 novas assinaturas aprovadas hoje.</div></div>
+            <div><div class="notif-cat-title">Perdas de pedidos</div><div class="notif-item">3 faturas em retentativa automática.</div></div>
+            <div><div class="notif-cat-title">Avaliações</div><div class="notif-item">Novo comentário de 5 estrelas em Café Especial.</div></div>
+          </div>
+        </div>
+
+        <!-- Centro de Usuário -->
+        <button type="button" class="user-trigger" id="user-menu-trigger" aria-expanded="false" aria-haspopup="true">
+          <div style="display: flex; align-items: center; gap: 9px; min-width: 0;">
+            <div class="avatar-circle">VR</div>
+            <div class="user-meta" style="min-width: 0;">
+              <div style="font-size: 12.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Victor Rubinec</div>
+              <div style="font-size: 11px; color: var(--text-muted);">Gestor</div>
+            </div>
+          </div>
+          <span class="user-chevron" style="color: var(--text-muted); font-size: 12px;">⋮</span>
+        </button>
+
+        <div class="user-popover" id="user-popover" hidden>
+          <button type="button" class="user-pop-item" onclick="goToTarget('perfil', 'sec-perfil-dados')">Perfil</button>
+          <button type="button" class="user-pop-item" onclick="goToTarget('geral', 'sec-geral-visualizacao')">Geral</button>
+          <button type="button" class="user-pop-item" id="quick-theme-btn">
+            <span>Tema</span>
+            <span class="badge badge-neutral badge-mono" id="quick-theme-label">Claro</span>
+          </button>
+          <div class="user-pop-sep"></div>
+          <a href="../brand/index.html" class="user-pop-item" style="color: var(--text-muted);">Brand Kit</a>
+          <button type="button" class="user-pop-item" style="color: var(--semantic-danger-text);">Sair</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <div class="main-shell">
+      <main class="content-wrap">
+        <div class="page-head">
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <button type="button" class="btn btn-secondary btn-sm mobile-menu-btn" id="mobile-menu-btn">Menu</button>
+            <div>
+              <h1>Configurações</h1>
+              <p class="page-sub">Opções organizadas por bloco com acesso direto às seções.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="settings-shell">
+          <!-- Opções em Blocos + Sub-menu de salto direto -->
+          <nav class="settings-nav" aria-label="Blocos de configurações">
+            <div class="settings-block-group">
+              <button type="button" class="settings-block-btn" data-block="geral">Geral</button>
+              <div class="settings-subnav">
+                <button type="button" class="settings-sub-btn" data-block="geral" data-target="sec-geral-visualizacao">Visualização</button>
+                <button type="button" class="settings-sub-btn" data-block="geral" data-target="sec-geral-painel">Painel</button>
+                <button type="button" class="settings-sub-btn" data-block="geral" data-target="sec-geral-notificacoes">Notificações</button>
+              </div>
+            </div>
+
+            <div class="settings-block-group">
+              <button type="button" class="settings-block-btn" data-block="clube">Clube</button>
+              <div class="settings-subnav">
+                <button type="button" class="settings-sub-btn" data-block="clube" data-target="sec-clube-dados">Dados</button>
+                <button type="button" class="settings-sub-btn" data-block="clube" data-target="sec-clube-planos">Planos</button>
+                <button type="button" class="settings-sub-btn" data-block="clube" data-target="sec-clube-equipe">Equipe</button>
+              </div>
+            </div>
+
+            <div class="settings-block-group">
+              <button type="button" class="settings-block-btn" data-block="aplicacao">Aplicação</button>
+              <div class="settings-subnav">
+                <button type="button" class="settings-sub-btn" data-block="aplicacao" data-target="sec-app-chaves">Chaves &amp; API</button>
+                <button type="button" class="settings-sub-btn" data-block="aplicacao" data-target="sec-app-lgpd">LGPD</button>
+              </div>
+            </div>
+
+            <div class="settings-block-group">
+              <button type="button" class="settings-block-btn" data-block="perfil">Perfil</button>
+              <div class="settings-subnav">
+                <button type="button" class="settings-sub-btn" data-block="perfil" data-target="sec-perfil-dados">Dados</button>
+                <button type="button" class="settings-sub-btn" data-block="perfil" data-target="sec-perfil-seguranca">Segurança</button>
+              </div>
+            </div>
+          </nav>
+
+          <!-- 4 PÁGINAS-BLOCO UNIFICADAS -->
+          <div>
+            <!-- BLOCO 1: GERAL (Visualização + Painel + Notificações na mesma página) -->
+            <div class="settings-block-page" id="block-geral">
+              <section class="anchor-section" id="sec-geral-visualizacao">
+                <div class="section-divider-title">Visualização</div>
+                <div class="card">
+                  <div>
+                    <h2 class="card-title">Visualização Geral</h2>
+                    <p class="card-sub">Idioma, fuso horário, formato de data e moeda do sistema.</p>
+                  </div>
+                  <div class="field-row">
+                    <div class="field w-md">
+                      <label for="g-idioma">Idioma</label>
+                      <select id="g-idioma" class="sf-select"><option>Português (Brasil)</option><option>English</option></select>
+                    </div>
+                    <div class="field w-lg">
+                      <label for="g-fuso">Fuso horário</label>
+                      <select id="g-fuso" class="sf-select">
+                        <option>América/São Paulo (UTC-3)</option>
+                        <option>América/Manaus (UTC-4)</option>
+                        <option>América/Rio Branco (UTC-5)</option>
+                        <option>América/Noronha (UTC-2)</option>
+                        <option>Europa/Lisboa (UTC+0)</option>
+                        <option>América/Nova York (UTC-5)</option>
+                        <option>UTC</option>
+                      </select>
+                    </div>
+                    <div class="field w-md">
+                      <label for="g-data">Formato de data</label>
+                      <select id="g-data" class="sf-select">
+                        <option>dd/mm/aaaa</option>
+                        <option>mm/dd/aaaa</option>
+                        <option>aaaa-mm-dd</option>
+                      </select>
+                    </div>
+                    <div class="field w-md">
+                      <label for="g-moeda">Moeda</label>
+                      <select id="g-moeda" class="sf-select">
+                        <option>Real (R$)</option>
+                        <option>Dólar (US$)</option>
+                        <option>Euro (€)</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div style="display: flex; justify-content: flex-end;">
+                    <button type="button" class="btn btn-primary btn-sm" onclick="notify('Visualização geral salva')">Salvar</button>
+                  </div>
+                </div>
+
+                <div class="card">
+                  <div>
+                    <h2 class="card-title">Tema e Densidade</h2>
+                    <p class="card-sub">Aplicado imediatamente em todas as telas.</p>
+                  </div>
+                  <div class="config-row">
+                    <div><strong>Tema</strong><div class="card-sub">Alterna entre fundo claro e escuro</div></div>
+                    <div class="seg-control seg-control--fixed" id="cfg-theme-ctrl">
+                      <button type="button" class="seg-control-btn" data-val="light" aria-pressed="true" onclick="setThemePref('light')">Claro</button>
+                      <button type="button" class="seg-control-btn" data-val="dark" aria-pressed="false" onclick="setThemePref('dark')">Escuro</button>
+                    </div>
+                  </div>
+                  <div class="config-row">
+                    <div><strong>Densidade</strong><div class="card-sub">Espaçamento dos cartões e grades</div></div>
+                    <div class="seg-control seg-control--fixed" id="cfg-density-ctrl">
+                      <button type="button" class="seg-control-btn" data-val="comfortable" aria-pressed="true" onclick="setDensityPref('comfortable')">Confortável</button>
+                      <button type="button" class="seg-control-btn" data-val="compact" aria-pressed="false" onclick="setDensityPref('compact')">Compacta</button>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <section class="anchor-section" id="sec-geral-painel">
+                <div class="section-divider-title">Painel</div>
+                <div class="card">
+                  <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
+                    <div>
+                      <h2 class="card-title">Módulos da Visão Geral</h2>
+                      <p class="card-sub">Ligue, desligue ou reordene os módulos opcionais exibidos na tela inicial.</p>
+                    </div>
+                    <button type="button" class="btn btn-ghost btn-sm" id="reset-widgets-btn">Restaurar padrão</button>
+                  </div>
+                  <div>
+                    <div class="config-row">
+                      <div><strong>KPIs Essenciais</strong><div class="card-sub">Assinantes, ganho líquido, entregas e retenção</div></div>
+                      <div style="display:flex; align-items:center; gap:8px;"><span class="badge badge-neutral">Obrigatório</span><label class="sf-switch"><input type="checkbox" checked disabled /><span class="sf-switch-track"></span></label></div>
+                    </div>
+                    <div class="config-row">
+                      <div><strong>Evolução &amp; Entregas</strong><div class="card-sub">Gráfico principal e status logístico do ciclo</div></div>
+                      <div style="display:flex; align-items:center; gap:8px;"><span class="badge badge-neutral">Obrigatório</span><label class="sf-switch"><input type="checkbox" checked disabled /><span class="sf-switch-track"></span></label></div>
+                    </div>
+                  </div>
+                  <div id="cfg-widgets-list" style="border-top: 1px solid var(--border-subtle); padding-top: 6px;"></div>
+                </div>
+              </section>
+
+              <section class="anchor-section" id="sec-geral-notificacoes">
+                <div class="section-divider-title">Notificações</div>
+                <div class="card">
+                  <div><h2 class="card-title">Estoque</h2><p class="card-sub">Alertas de insumos e bloqueios de produção.</p></div>
+                  <div class="config-row">
+                    <div><strong>Falta de insumo</strong><div class="card-sub">Quando um pedido for bloqueado por saldo zerado</div></div>
+                    <label class="sf-switch"><input type="checkbox" checked onchange="notify('Alerta de estoque salvo')" /><span class="sf-switch-track"></span></label>
+                  </div>
+                  <div class="config-row">
+                    <div><strong>Estoque baixo preventivo</strong><div class="card-sub">Quando um item atingir o limite mínimo configurado</div></div>
+                    <label class="sf-switch"><input type="checkbox" checked onchange="notify('Alerta de estoque salvo')" /><span class="sf-switch-track"></span></label>
+                  </div>
+                </div>
+
+                <div class="card">
+                  <div><h2 class="card-title">Entregas</h2><p class="card-sub">Movimentação logística, etiquetas e rastreio.</p></div>
+                  <div class="config-row">
+                    <div><strong>Erro na geração de etiqueta</strong><div class="card-sub">Falha de saldo ou CEP inválido ao emitir lote</div></div>
+                    <label class="sf-switch"><input type="checkbox" checked onchange="notify('Alerta de entregas salvo')" /><span class="sf-switch-track"></span></label>
+                  </div>
+                  <div class="config-row">
+                    <div><strong>Atraso na entrega</strong><div class="card-sub">Pacotes em trânsito acima do prazo estimado</div></div>
+                    <label class="sf-switch"><input type="checkbox" checked onchange="notify('Alerta de entregas salvo')" /><span class="sf-switch-track"></span></label>
+                  </div>
+                  <div class="config-row">
+                    <div><strong>Pedido entregue</strong><div class="card-sub">Confirmação de recebimento pelo assinante</div></div>
+                    <label class="sf-switch"><input type="checkbox" onchange="notify('Alerta de entregas salvo')" /><span class="sf-switch-track"></span></label>
+                  </div>
+                </div>
+
+                <div class="card">
+                  <div><h2 class="card-title">Novos pedidos</h2><p class="card-sub">Entradas de novos assinantes e mudanças de nível.</p></div>
+                  <div class="config-row">
+                    <div><strong>Nova assinatura aprovada</strong><div class="card-sub">Notificação a cada novo assinante confirmado</div></div>
+                    <label class="sf-switch"><input type="checkbox" checked onchange="notify('Alerta de novos pedidos salvo')" /><span class="sf-switch-track"></span></label>
+                  </div>
+                  <div class="config-row">
+                    <div><strong>Upgrade de nível</strong><div class="card-sub">Quando um assinante migrar para um plano superior</div></div>
+                    <label class="sf-switch"><input type="checkbox" checked onchange="notify('Alerta de novos pedidos salvo')" /><span class="sf-switch-track"></span></label>
+                  </div>
+                </div>
+
+                <div class="card">
+                  <div><h2 class="card-title">Perdas de pedidos</h2><p class="card-sub">Falhas de pagamento e cancelamentos.</p></div>
+                  <div class="config-row">
+                    <div><strong>Falha de cobrança</strong><div class="card-sub">Faturas que entraram em retentativa automática</div></div>
+                    <label class="sf-switch"><input type="checkbox" checked onchange="notify('Alerta de perdas salvo')" /><span class="sf-switch-track"></span></label>
+                  </div>
+                  <div class="config-row">
+                    <div><strong>Cancelamento de assinatura</strong><div class="card-sub">Aviso imediato com motivo informado pelo cliente</div></div>
+                    <label class="sf-switch"><input type="checkbox" checked onchange="notify('Alerta de perdas salvo')" /><span class="sf-switch-track"></span></label>
+                  </div>
+                </div>
+
+                <div class="card">
+                  <div><h2 class="card-title">Avaliações</h2><p class="card-sub">Feedback de qualidade e notas do serviço.</p></div>
+                  <div class="config-row">
+                    <div><strong>Avaliação baixa (1 a 3 estrelas)</strong><div class="card-sub">Aviso imediato para contato preventivo</div></div>
+                    <label class="sf-switch"><input type="checkbox" checked onchange="notify('Alerta de avaliações salvo')" /><span class="sf-switch-track"></span></label>
+                  </div>
+                  <div class="config-row">
+                    <div><strong>Resumo semanal de comentários</strong><div class="card-sub">Consolidado de notas e elogios da semana</div></div>
+                    <label class="sf-switch"><input type="checkbox" onchange="notify('Alerta de avaliações salvo')" /><span class="sf-switch-track"></span></label>
+                  </div>
+                </div>
+              </section>
+            </div>
+
+            <!-- BLOCO 2: CLUBE (Dados + Endereço de Envio + Planos + Equipe na mesma página) -->
+            <div class="settings-block-page" id="block-clube">
+              <section class="anchor-section" id="sec-clube-dados">
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
+                  <div class="section-divider-title" style="margin: 0;">Dados</div>
+                  <div style="display: flex; align-items: center; gap: 8px;">
+                    <span class="badge badge-neutral" id="clube-perm-badge">Permissão: Gestor</span>
+                    <button type="button" class="btn btn-secondary btn-sm" id="btn-edit-clube">Editar</button>
+                  </div>
+                </div>
+                <div class="card">
+                  <div><h2 class="card-title">Dados do Clube</h2><p class="card-sub">Identidade cadastral liberada apenas para edição por Gestor.</p></div>
+                  <div class="field-row">
+                    <div class="field w-lg"><label for="c-nome">Nome do clube</label><input id="c-nome" class="sf-input clube-field" value="Café Raiz Clube" disabled /></div>
+                    <div class="field w-md"><label for="c-cnpj">CNPJ</label><input id="c-cnpj" class="sf-input sf-mono-num clube-field" value="42.198.410/0001-12" disabled /></div>
+                  </div>
+                </div>
+
+                <div class="card">
+                  <div><h2 class="card-title">Endereço de Envio</h2><p class="card-sub">Local de origem usado para cálculo de frete e emissão de etiquetas.</p></div>
+                  <div class="field-row">
+                    <div class="field w-sm"><label for="e-cep">CEP</label><input id="e-cep" class="sf-input sf-mono-num clube-field" value="01310-100" disabled /></div>
+                    <div class="field w-lg"><label for="e-logr">Logradouro</label><input id="e-logr" class="sf-input clube-field" value="Av. Paulista" disabled /></div>
+                    <div class="field w-sm"><label for="e-num">Número</label><input id="e-num" class="sf-input sf-mono-num clube-field" value="1578" disabled /></div>
+                    <div class="field w-md"><label for="e-comp">Complemento</label><input id="e-comp" class="sf-input clube-field" value="Sala 402" disabled /></div>
+                    <div class="field w-md"><label for="e-bairro">Bairro</label><input id="e-bairro" class="sf-input clube-field" value="Bela Vista" disabled /></div>
+                    <div class="field w-md"><label for="e-cidade">Cidade</label><input id="e-cidade" class="sf-input clube-field" value="São Paulo" disabled /></div>
+                    <div class="field w-xs">
+                      <label for="e-uf">UF</label>
+                      <select id="e-uf" class="sf-select clube-field" disabled><option>SP</option><option>RJ</option><option>MG</option><option>PR</option><option>RS</option><option>SC</option><option>BA</option></select>
+                    </div>
+                  </div>
+                  <div id="clube-edit-actions" style="display: none; justify-content: flex-end; gap: 8px;">
+                    <button type="button" class="btn btn-secondary btn-sm" id="btn-cancel-clube">Cancelar</button>
+                    <button type="button" class="btn btn-primary btn-sm" id="btn-save-clube">Salvar alterações</button>
+                  </div>
+                </div>
+              </section>
+
+              <section class="anchor-section" id="sec-clube-planos">
+                <div class="section-divider-title">Planos</div>
+                <div class="card">
+                  <div style="display: flex; align-items: center; justify-content: space-between;">
+                    <div><h2 class="card-title">Planos e Cobrança</h2><p class="card-sub">Níveis ativos, dia de corte geral e retentativa automática.</p></div>
+                    <span class="badge badge-brand badge-mono">2 níveis</span>
+                  </div>
+                  <table class="sf-table">
+                    <thead><tr><th>Nível</th><th>Valor</th><th>Ciclo</th><th>Status</th></tr></thead>
+                    <tbody>
+                      <tr><td><strong>Essencial</strong></td><td class="sf-mono-num">R$ 99,90</td><td>Mensal</td><td><span class="badge badge-success">Ativo</span></td></tr>
+                      <tr><td><strong>Reserva</strong></td><td class="sf-mono-num">R$ 156,80</td><td>Mensal</td><td><span class="badge badge-success">Ativo</span></td></tr>
+                    </tbody>
+                  </table>
+                  <div class="config-row">
+                    <div><strong>Dia de corte geral</strong><div class="card-sub">Fechamento mensal padrão para geração dos envios</div></div>
+                    <div class="w-sm">
+                      <select id="p-corte-geral" class="sf-select" aria-label="Dia de corte geral" onchange="notify('Dia de corte atualizado')">
+                        <option>Dia 15</option>
+                        <option selected>Dia 20</option>
+                        <option>Dia 25</option>
+                        <option>Dia 28</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="config-row">
+                    <div><strong>Retentativa automática</strong><div class="card-sub">Tentativas automáticas em 1, 3 e 7 dias após a falha, com envio de Pix</div></div>
+                    <label class="sf-switch"><input type="checkbox" checked onchange="notify('Regra atualizada')" /><span class="sf-switch-track"></span></label>
+                  </div>
+                </div>
+              </section>
+
+              <section class="anchor-section" id="sec-clube-equipe">
+                <div class="section-divider-title">Equipe</div>
+                <div class="card">
+                  <div style="display: flex; align-items: center; justify-content: space-between;">
+                    <div><h2 class="card-title">Equipe</h2><p class="card-sub">Membros com acesso ao portal do clube.</p></div>
+                    <button type="button" class="btn btn-primary btn-sm" id="btn-open-invite">Convidar</button>
+                  </div>
+                  <table class="sf-table">
+                    <thead><tr><th>Nome</th><th>Papel</th><th>Status</th></tr></thead>
+                    <tbody id="team-body"></tbody>
+                  </table>
+                </div>
+              </section>
+            </div>
+
+            <!-- BLOCO 3: APLICAÇÃO (Chaves & API + LGPD na mesma página) -->
+            <div class="settings-block-page" id="block-aplicacao">
+              <section class="anchor-section" id="sec-app-chaves">
+                <div class="section-divider-title">Chaves &amp; API</div>
+                <div class="card">
+                  <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
+                    <div>
+                      <h2 class="card-title">Chaves de Endpoint</h2>
+                      <p class="card-sub">Credenciais para autorizar chamadas do seu site aos endpoints do SubFlow.</p>
+                    </div>
+                    <button type="button" class="btn btn-primary btn-sm" id="btn-new-key">Nova chave</button>
+                  </div>
+                  <table class="sf-table">
+                    <thead><tr><th>Identificação</th><th>Chave</th><th>Permissões</th><th>Expiração</th><th>Ações</th></tr></thead>
+                    <tbody id="api-keys-body"></tbody>
+                  </table>
+                </div>
+
+                <div class="card">
+                  <div>
+                    <h2 class="card-title">Origens e Autorizações</h2>
+                    <p class="card-sub">Domínios autorizados a consumir os endpoints e segredo de assinatura de webhooks.</p>
+                  </div>
+                  <div class="field-row">
+                    <div class="field w-lg">
+                      <label for="origin-input">Domínio do site</label>
+                      <input id="origin-input" class="sf-input" placeholder="https://loja.caferaiz.com.br" />
+                    </div>
+                    <div class="field w-sm">
+                      <label for="origin-env">Ambiente</label>
+                      <select id="origin-env" class="sf-select"><option>Produção</option><option>Homologação</option></select>
+                    </div>
+                    <div class="field w-md">
+                      <label for="origin-scope">Autorização</label>
+                      <select id="origin-scope" class="sf-select"><option>Checkout e Frete</option><option>Somente Checkout</option><option>API Completa</option></select>
+                    </div>
+                    <button type="button" class="btn btn-secondary btn-sm" id="btn-add-origin">Autorizar</button>
+                  </div>
+                  <table class="sf-table">
+                    <thead><tr><th>Origem (Domínio)</th><th>Ambiente</th><th>Autorização</th><th>Status</th><th>Ação</th></tr></thead>
+                    <tbody id="origins-table-body"></tbody>
+                  </table>
+                  <div class="config-row" style="border-top: 1px solid var(--border-subtle); padding-top: 12px;">
+                    <div><strong>Segredo de assinatura (Webhook)</strong><div class="card-sub sf-mono-num">whsec_3f8c91e0••••a71d</div></div>
+                    <button type="button" class="btn btn-secondary btn-sm" onclick="copyText('whsec_3f8c91e04b22a71d', 'Segredo copiado')">Copiar segredo</button>
+                  </div>
+                </div>
+              </section>
+
+              <section class="anchor-section" id="sec-app-lgpd">
+                <div class="section-divider-title">LGPD</div>
+                <div class="card">
+                  <div><h2 class="card-title">Privacidade e LGPD</h2><p class="card-sub">Proteção de dados dos assinantes e solicitações de titular.</p></div>
+                  <div class="config-row">
+                    <div><strong>Mascarar CPF e endereço</strong><div class="card-sub">Exibe apenas nome abreviado e Cidade/UF para o parceiro</div></div>
+                    <label class="sf-switch"><input type="checkbox" checked disabled /><span class="sf-switch-track"></span></label>
+                  </div>
+                  <div class="config-row">
+                    <div><strong>Solicitações de anonimização</strong><div class="card-sub">Nenhuma solicitação pendente no ciclo atual</div></div>
+                    <button type="button" class="btn btn-secondary btn-sm" onclick="notify('Nenhuma pendência encontrada')">Verificar</button>
+                  </div>
+                </div>
+              </section>
+            </div>
+
+            <!-- BLOCO 4: PERFIL (Dados + Segurança na mesma página) -->
+            <div class="settings-block-page" id="block-perfil">
+              <section class="anchor-section" id="sec-perfil-dados">
+                <div class="section-divider-title">Dados</div>
+                <div class="card">
+                  <div><h2 class="card-title">Perfil</h2><p class="card-sub">Dados pessoais exibidos no centro de usuário e registros.</p></div>
+                  <div class="field-row">
+                    <div class="field w-lg"><label for="p-nome">Nome</label><input id="p-nome" class="sf-input" value="Victor Rubinec" /></div>
+                    <div class="field w-lg"><label for="p-email">E-mail</label><input id="p-email" class="sf-input" value="victor@caferaiz.com.br" /></div>
+                    <div class="field w-md"><label for="p-cargo">Cargo</label><input id="p-cargo" class="sf-input" value="Gestor" /></div>
+                  </div>
+                  <div style="display: flex; justify-content: flex-end;">
+                    <button type="button" class="btn btn-primary btn-sm" onclick="notify('Perfil atualizado')">Salvar</button>
+                  </div>
+                </div>
+              </section>
+
+              <section class="anchor-section" id="sec-perfil-seguranca">
+                <div class="section-divider-title">Segurança</div>
+                <div class="card">
+                  <div><h2 class="card-title">Segurança</h2><p class="card-sub">Senha de acesso e verificação em duas etapas.</p></div>
+                  <div class="config-row">
+                    <div><strong>Autenticação em 2 fatores (MFA)</strong><div class="card-sub">Código TOTP no login e alterações sensíveis</div></div>
+                    <span class="badge badge-success">Ativo</span>
+                  </div>
+                  <div class="config-row">
+                    <div><strong>Alterar senha</strong><div class="card-sub">Última troca há 42 dias</div></div>
+                    <button type="button" class="btn btn-secondary btn-sm" onclick="notify('Link de redefinição enviado')">Atualizar senha</button>
+                  </div>
+                </div>
+              </section>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal: Convidar Membro -->
+  <dialog id="invite-modal" class="sf-modal" aria-labelledby="invite-title">
+    <div class="modal-head">
+      <div><h3 id="invite-title" class="card-title">Convidar membro</h3><p class="card-sub">Defina o acesso do novo integrante da equipe.</p></div>
+      <button type="button" class="btn btn-ghost btn-sm" onclick="document.getElementById('invite-modal').close()">Fechar</button>
+    </div>
+    <div class="modal-body">
+      <div class="field"><label for="inv-nome">Nome completo</label><input id="inv-nome" class="sf-input" placeholder="Ex.: Ana Paula Silva" /></div>
+      <div class="field"><label for="inv-email">E-mail</label><input id="inv-email" type="email" class="sf-input" placeholder="ana@caferaiz.com.br" /></div>
+      <div class="field">
+        <label for="inv-role">Papel</label>
+        <select id="inv-role" class="sf-select">
+          <option value="Operacional">Operacional (entregas e estoque)</option>
+          <option value="Financeiro">Financeiro (extratos e repasses)</option>
+          <option value="Gestor">Gestor (acesso completo)</option>
+          <option value="Visualizador">Visualizador (somente leitura)</option>
+        </select>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button type="button" class="btn btn-secondary btn-sm" onclick="document.getElementById('invite-modal').close()">Cancelar</button>
+      <button type="button" class="btn btn-primary btn-sm" id="btn-submit-invite">Enviar convite</button>
+    </div>
+  </dialog>
+
+  <!-- Modal: Nova Chave de Endpoint -->
+  <dialog id="new-key-modal" class="sf-modal" aria-labelledby="new-key-title">
+    <div class="modal-head">
+      <div><h3 id="new-key-title" class="card-title">Nova chave de endpoint</h3><p class="card-sub">Configure ambiente, permissões e validade da credencial.</p></div>
+      <button type="button" class="btn btn-ghost btn-sm" onclick="document.getElementById('new-key-modal').close()">Fechar</button>
+    </div>
+    <div class="modal-body">
+      <div class="field"><label for="key-name">Identificação</label><input id="key-name" class="sf-input" placeholder="Ex.: Checkout Site Principal" /></div>
+      <div class="field-row">
+        <div class="field w-md">
+          <label for="key-env">Ambiente</label>
+          <select id="key-env" class="sf-select">
+            <option value="live">Produção (sf_live_)</option>
+            <option value="test">Homologação (sf_test_)</option>
+          </select>
+        </div>
+        <div class="field w-md">
+          <label for="key-exp">Expiração</label>
+          <select id="key-exp" class="sf-select">
+            <option value="Sem expiração">Sem expiração</option>
+            <option value="90 dias">90 dias</option>
+            <option value="1 ano">1 ano</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label>Permissões de endpoint</label>
+        <div class="check-grid">
+          <label class="check-pill"><input type="checkbox" class="key-scope-chk" value="Assinaturas" checked /> Assinaturas</label>
+          <label class="check-pill"><input type="checkbox" class="key-scope-chk" value="Frete" checked /> Frete</label>
+          <label class="check-pill"><input type="checkbox" class="key-scope-chk" value="Webhooks" /> Webhooks</label>
+          <label class="check-pill"><input type="checkbox" class="key-scope-chk" value="Planos" /> Planos</label>
+        </div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button type="button" class="btn btn-secondary btn-sm" onclick="document.getElementById('new-key-modal').close()">Cancelar</button>
+      <button type="button" class="btn btn-primary btn-sm" id="btn-submit-key">Gerar chave</button>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const THEME_KEY = 'subflow_theme_v1';
+    const DENSITY_KEY = 'subflow_density_v1';
+    const STORAGE_KEY = 'subflow_overview_widgets_v2';
+
+    const DEFAULT_WIDGETS = [
+      { id: 'satisfacao', title: 'Satisfação & Comentários', desc: 'Nota média do serviço e avaliações recentes', enabled: true },
+      { id: 'planos', title: 'Níveis de Assinatura (2 Tiers)', desc: 'Proporção em barra e rosca entre os níveis', enabled: true },
+      { id: 'split_financeiro', title: 'Resumo Financeiro (Split)', desc: 'Bruto, taxas e ganho líquido', enabled: true },
+      { id: 'meios_pagamento', title: 'Meios de Pagamento', desc: 'Cartão, Pix e Boleto', enabled: true },
+      { id: 'recuperacao', title: 'Cobranças em Recuperação', desc: 'Faturas em retentativa automática', enabled: false },
+      { id: 'integracao', title: 'Saúde da Integração', desc: 'Mercado Pago, API, Webhooks e Frete', enabled: false }
+    ];
+
+    const rootEl = document.documentElement;
+    const toastEl = document.getElementById('toast');
+    let toastTimer = null;
+
+    window.notify = function (msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('is-visible');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove('is-visible'), 2000);
+    };
+
+    window.copyText = async function (text, msg) {
+      try { await navigator.clipboard.writeText(text); } catch {}
+      notify(msg || 'Copiado');
+    };
+
+    function syncSegmented(containerId, activeVal) {
+      document.querySelectorAll(`#${containerId} .seg-control-btn`).forEach((btn) => {
+        btn.setAttribute('aria-pressed', String(btn.dataset.val === activeVal));
+      });
+    }
+
+    window.setThemePref = function (theme) {
+      const resolved = theme === 'dark' ? 'dark' : 'light';
+      rootEl.setAttribute('data-theme', resolved);
+      document.getElementById('quick-theme-label').textContent = resolved === 'dark' ? 'Escuro' : 'Claro';
+      syncSegmented('cfg-theme-ctrl', resolved);
+      try { localStorage.setItem(THEME_KEY, resolved); } catch {}
+    };
+
+    window.setDensityPref = function (density) {
+      const resolved = density === 'compact' ? 'compact' : 'comfortable';
+      document.body.classList.toggle('density-compact', resolved === 'compact');
+      syncSegmented('cfg-density-ctrl', resolved);
+      try { localStorage.setItem(DENSITY_KEY, resolved); } catch {}
+    };
+
+    // Sidebar colapsar, mobile, Centro de Usuário e Notificações
+    const appLayout = document.getElementById('app-layout');
+    const sidebarEl = document.getElementById('app-sidebar');
+    document.getElementById('btn-collapse').addEventListener('click', () => appLayout.classList.toggle('is-collapsed'));
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => sidebarEl.classList.toggle('is-open'));
+
+    const userTrigger = document.getElementById('user-menu-trigger');
+    const userPopover = document.getElementById('user-popover');
+    const notifTrigger = document.getElementById('notif-trigger');
+    const notifPopover = document.getElementById('notif-popover');
+
+    userTrigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      notifPopover.hidden = true;
+      notifTrigger.setAttribute('aria-expanded', 'false');
+      const willOpen = userPopover.hidden;
+      userPopover.hidden = !willOpen;
+      userTrigger.setAttribute('aria-expanded', String(willOpen));
+    });
+
+    notifTrigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      userPopover.hidden = true;
+      userTrigger.setAttribute('aria-expanded', 'false');
+      const willOpen = notifPopover.hidden;
+      notifPopover.hidden = !willOpen;
+      notifTrigger.setAttribute('aria-expanded', String(willOpen));
+    });
+
+    document.getElementById('notif-clear-btn').addEventListener('click', () => {
+      document.getElementById('notif-dot').style.display = 'none';
+      notifPopover.hidden = true;
+      notifTrigger.setAttribute('aria-expanded', 'false');
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!userPopover.hidden && !userPopover.contains(e.target) && !userTrigger.contains(e.target)) {
+        userPopover.hidden = true;
+        userTrigger.setAttribute('aria-expanded', 'false');
+      }
+      if (!notifPopover.hidden && !notifPopover.contains(e.target) && !notifTrigger.contains(e.target)) {
+        notifPopover.hidden = true;
+        notifTrigger.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    document.getElementById('quick-theme-btn').addEventListener('click', () => {
+      setThemePref(rootEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    });
+
+    // Navegação por Blocos + Sub-menu com salto direto
+    let highlightTimer = null;
+
+    window.goToTarget = function (blockId, targetId) {
+      document.querySelectorAll('.settings-block-btn').forEach((b) => {
+        b.classList.toggle('is-active', b.dataset.block === blockId);
+      });
+      document.querySelectorAll('.settings-block-page').forEach((p) => {
+        p.classList.toggle('is-active', p.id === `block-${blockId}`);
+      });
+
+      const subBtns = document.querySelectorAll(`.settings-sub-btn[data-block="${blockId}"]`);
+      const resolvedTarget = targetId || (subBtns[0] ? subBtns[0].dataset.target : null);
+
+      document.querySelectorAll('.settings-sub-btn').forEach((s) => {
+        s.classList.toggle('is-active', s.dataset.block === blockId && s.dataset.target === resolvedTarget);
+      });
+
+      userPopover.hidden = true;
+      userTrigger.setAttribute('aria-expanded', 'false');
+
+      if (targetId) {
+        const el = document.getElementById(targetId);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          document.querySelectorAll('.anchor-section').forEach((s) => s.classList.remove('is-highlighted'));
+          el.classList.add('is-highlighted');
+          clearTimeout(highlightTimer);
+          highlightTimer = setTimeout(() => el.classList.remove('is-highlighted'), 1400);
+        }
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    };
+
+    document.querySelectorAll('.settings-block-btn').forEach((btn) => {
+      btn.addEventListener('click', () => goToTarget(btn.dataset.block, null));
+    });
+
+    document.querySelectorAll('.settings-sub-btn').forEach((btn) => {
+      btn.addEventListener('click', () => goToTarget(btn.dataset.block, btn.dataset.target));
+    });
+
+    // Widgets sincronizados com Visão Geral
+    function loadWidgets() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_WIDGETS);
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed) || parsed.length !== DEFAULT_WIDGETS.length) return structuredClone(DEFAULT_WIDGETS);
+        return parsed;
+      } catch {
+        return structuredClone(DEFAULT_WIDGETS);
+      }
+    }
+
+    let widgetState = loadWidgets();
+
+    function saveWidgets() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(widgetState)); } catch {}
+    }
+
+    function renderWidgetsConfig() {
+      const reviewsEnabled = widgetState.some((w) => w.id === 'satisfacao' && w.enabled);
+      document.getElementById('nav-reviews').hidden = !reviewsEnabled;
+
+      document.getElementById('cfg-widgets-list').innerHTML = widgetState.map((w, idx) => `
+        <div class="config-row">
+          <div style="min-width:0;">
+            <strong>${w.title}</strong>
+            <div class="card-sub">${w.desc}</div>
+          </div>
+          <div style="display:flex; align-items:center; gap:10px;">
+            <div class="order-btns">
+              <button type="button" class="icon-btn" title="Subir" ${idx === 0 ? 'disabled' : ''} onclick="moveWidget(${idx}, -1)">↑</button>
+              <button type="button" class="icon-btn" title="Descer" ${idx === widgetState.length - 1 ? 'disabled' : ''} onclick="moveWidget(${idx}, 1)">↓</button>
+            </div>
+            <label class="sf-switch">
+              <input type="checkbox" ${w.enabled ? 'checked' : ''} onchange="toggleWidget('${w.id}', this.checked)" />
+              <span class="sf-switch-track"></span>
+            </label>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    window.toggleWidget = function (id, checked) {
+      widgetState = widgetState.map((w) => (w.id === id ? { ...w, enabled: checked } : w));
+      saveWidgets();
+      renderWidgetsConfig();
+      notify('Visão Geral atualizada');
+    };
+
+    window.moveWidget = function (index, delta) {
+      const target = index + delta;
+      if (target < 0 || target >= widgetState.length) return;
+      const copy = [...widgetState];
+      const [item] = copy.splice(index, 1);
+      copy.splice(target, 0, item);
+      widgetState = copy;
+      saveWidgets();
+      renderWidgetsConfig();
+      notify('Ordem atualizada');
+    };
+
+    document.getElementById('reset-widgets-btn').addEventListener('click', () => {
+      widgetState = structuredClone(DEFAULT_WIDGETS);
+      saveWidgets();
+      renderWidgetsConfig();
+      notify('Padrão restaurado');
+    });
+
+    // Dados do Clube & Endereço: travados por padrão e liberados apenas para cargo Gestor
+    const clubeFields = Array.from(document.querySelectorAll('.clube-field'));
+    const btnEditClube = document.getElementById('btn-edit-clube');
+    const clubeEditActions = document.getElementById('clube-edit-actions');
+    let clubeSnapshot = {};
+
+    function syncClubeRolePermission() {
+      const cargo = (document.getElementById('p-cargo')?.value || 'Gestor').trim().toLowerCase();
+      const canEdit = cargo === 'gestor';
+      btnEditClube.disabled = !canEdit;
+      btnEditClube.title = canEdit ? 'Editar dados do clube e endereço' : 'Disponível apenas para o cargo Gestor';
+      document.getElementById('clube-perm-badge').textContent = canEdit ? 'Permissão: Gestor' : 'Somente leitura';
+    }
+
+    function setClubeEditable(editable) {
+      clubeFields.forEach((f) => { f.disabled = !editable; });
+      btnEditClube.style.display = editable ? 'none' : 'inline-flex';
+      clubeEditActions.style.display = editable ? 'flex' : 'none';
+    }
+
+    btnEditClube.addEventListener('click', () => {
+      clubeSnapshot = {};
+      clubeFields.forEach((f) => { clubeSnapshot[f.id] = f.value; });
+      setClubeEditable(true);
+      clubeFields[0]?.focus();
+    });
+
+    document.getElementById('btn-cancel-clube').addEventListener('click', () => {
+      clubeFields.forEach((f) => { if (f.id in clubeSnapshot) f.value = clubeSnapshot[f.id]; });
+      setClubeEditable(false);
+    });
+
+    document.getElementById('btn-save-clube').addEventListener('click', () => {
+      setClubeEditable(false);
+      notify('Dados do clube e endereço salvos');
+    });
+
+    document.getElementById('p-cargo')?.addEventListener('input', syncClubeRolePermission);
+
+    // Equipe + Modal Convidar
+    let teamMembers = [
+      { name: 'Victor Rubinec', email: 'victor@caferaiz.com.br', role: 'Gestor', status: 'Ativo' },
+      { name: 'Mariana Costa', email: 'financeiro@caferaiz.com.br', role: 'Financeiro', status: 'Ativo' },
+      { name: 'Lucas Almeida', email: 'ops@caferaiz.com.br', role: 'Operacional', status: 'Pendente' }
+    ];
+
+    function renderTeam() {
+      document.getElementById('team-body').innerHTML = teamMembers.map((m) => `
+        <tr>
+          <td><strong>${m.name}</strong><div class="card-sub">${m.email}</div></td>
+          <td><span class="badge ${m.role === 'Gestor' ? 'badge-brand' : 'badge-neutral'}">${m.role}</span></td>
+          <td><span class="badge ${m.status === 'Ativo' ? 'badge-success' : 'badge-warning'}">${m.status}</span></td>
+        </tr>
+      `).join('');
+    }
+
+    const inviteModal = document.getElementById('invite-modal');
+    document.getElementById('btn-open-invite').addEventListener('click', () => inviteModal.showModal());
+    document.getElementById('btn-submit-invite').addEventListener('click', () => {
+      const name = document.getElementById('inv-nome').value.trim();
+      const email = document.getElementById('inv-email').value.trim();
+      const role = document.getElementById('inv-role').value;
+      if (!name || !email) { notify('Preencha nome e e-mail'); return; }
+      teamMembers.push({ name, email, role, status: 'Pendente' });
+      document.getElementById('inv-nome').value = '';
+      document.getElementById('inv-email').value = '';
+      renderTeam();
+      inviteModal.close();
+      notify('Convite enviado para ' + email);
+    });
+    inviteModal.addEventListener('click', (e) => { if (e.target === inviteModal) inviteModal.close(); });
+
+    // Chaves de Endpoint (Modal) & Tabela de Origens e Autorizações
+    let apiKeys = [
+      { id: 'k1', name: 'Produção · Site Principal', masked: 'sf_live_••••94a2', scopes: 'Assinaturas, Frete, Webhooks', exp: 'Sem expiração' },
+      { id: 'k2', name: 'Homologação · Staging', masked: 'sf_test_••••18c4', scopes: 'Assinaturas, Frete', exp: '90 dias' }
+    ];
+    let origins = [
+      { url: 'https://caferaiz.com.br', env: 'Produção', scope: 'Checkout e Frete', status: 'Autorizada' },
+      { url: 'https://checkout.caferaiz.com.br', env: 'Produção', scope: 'Somente Checkout', status: 'Autorizada' }
+    ];
+
+    function renderApiKeys() {
+      document.getElementById('api-keys-body').innerHTML = apiKeys.map((k) => `
+        <tr>
+          <td><strong>${k.name}</strong></td>
+          <td class="sf-mono-num">${k.masked}</td>
+          <td><span class="badge badge-neutral">${k.scopes}</span></td>
+          <td style="font-size:12px; color:var(--text-muted);">${k.exp}</td>
+          <td style="display:flex; gap:6px;">
+            <button type="button" class="btn btn-secondary btn-sm" style="height:28px; padding:0 10px; font-size:12px;" onclick="copyText('${k.masked}', 'Chave copiada')">Copiar</button>
+            <button type="button" class="btn btn-danger-ghost btn-sm" style="height:28px; padding:0 10px; font-size:12px;" onclick="revokeKey('${k.id}')">Revogar</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function renderOrigins() {
+      document.getElementById('origins-table-body').innerHTML = origins.map((o, i) => `
+        <tr>
+          <td class="sf-mono-num"><strong>${o.url}</strong></td>
+          <td><span class="badge ${o.env === 'Produção' ? 'badge-brand' : 'badge-neutral'}">${o.env}</span></td>
+          <td>${o.scope}</td>
+          <td><span class="badge badge-success">${o.status}</span></td>
+          <td><button type="button" class="btn btn-danger-ghost btn-sm" style="height:28px; padding:0 10px; font-size:12px;" onclick="removeOrigin(${i})">Remover</button></td>
+        </tr>
+      `).join('');
+    }
+
+    window.revokeKey = function (id) {
+      apiKeys = apiKeys.filter((k) => k.id !== id);
+      renderApiKeys();
+      notify('Chave revogada');
+    };
+
+    window.removeOrigin = function (idx) {
+      origins.splice(idx, 1);
+      renderOrigins();
+      notify('Origem removida');
+    };
+
+    const newKeyModal = document.getElementById('new-key-modal');
+    document.getElementById('btn-new-key').addEventListener('click', () => newKeyModal.showModal());
+    document.getElementById('btn-submit-key').addEventListener('click', () => {
+      const name = document.getElementById('key-name').value.trim();
+      const env = document.getElementById('key-env').value;
+      const exp = document.getElementById('key-exp').value;
+      const scopes = Array.from(document.querySelectorAll('.key-scope-chk:checked')).map((c) => c.value);
+      if (!name) { notify('Informe a identificação da chave'); return; }
+      if (scopes.length === 0) { notify('Selecione ao menos uma permissão'); return; }
+      const prefix = env === 'live' ? 'sf_live_••••' : 'sf_test_••••';
+      const suffix = Math.random().toString(16).slice(2, 6);
+      apiKeys.unshift({ id: 'k_' + Date.now(), name, masked: prefix + suffix, scopes: scopes.join(', '), exp });
+      document.getElementById('key-name').value = '';
+      renderApiKeys();
+      newKeyModal.close();
+      notify('Nova chave gerada');
+    });
+    newKeyModal.addEventListener('click', (e) => { if (e.target === newKeyModal) newKeyModal.close(); });
+
+    document.getElementById('btn-add-origin').addEventListener('click', () => {
+      const input = document.getElementById('origin-input');
+      const val = input.value.trim();
+      if (!val) { notify('Informe o domínio do site'); return; }
+      origins.push({
+        url: val,
+        env: document.getElementById('origin-env').value,
+        scope: document.getElementById('origin-scope').value,
+        status: 'Autorizada'
+      });
+      input.value = '';
+      renderOrigins();
+      notify('Origem autorizada');
+    });
+
+    // Inicialização + Mapeamento de hashes
+    try {
+      setThemePref(localStorage.getItem(THEME_KEY) || 'light');
+      setDensityPref(localStorage.getItem(DENSITY_KEY) || 'comfortable');
+    } catch {
+      setThemePref('light');
+      setDensityPref('comfortable');
+    }
+
+    const HASH_MAP = {
+      geral: ['geral', null],
+      painel: ['geral', 'sec-geral-painel'],
+      notificacoes: ['geral', 'sec-geral-notificacoes'],
+      clube: ['clube', null],
+      dados: ['clube', 'sec-clube-dados'],
+      planos: ['clube', 'sec-clube-planos'],
+      equipe: ['clube', 'sec-clube-equipe'],
+      aplicacao: ['aplicacao', null],
+      chaves: ['aplicacao', 'sec-app-chaves'],
+      lgpd: ['aplicacao', 'sec-app-lgpd'],
+      perfil: ['perfil', null],
+      seguranca: ['perfil', 'sec-perfil-seguranca']
+    };
+
+    const initialHash = (location.hash || '#geral').replace('#', '');
+    const [initBlock, initTarget] = HASH_MAP[initialHash] || ['geral', null];
+    goToTarget(initBlock, initTarget);
+    syncClubeRolePermission();
+    renderWidgetsConfig();
+    renderTeam();
+    renderApiKeys();
+    renderOrigins();
+  </script>
+</body>
+</html>

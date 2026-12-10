@@ -1,0 +1,148 @@
+/* ==========================================================================
+   SubFlow Design System — Design Tokens
+   Plataforma de Assinaturas, Billing e Fulfillment
+   Theme: Light-first com Dark Mode opcional ([data-theme="dark"])
+   Grid base: 4px
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* Superfícies neutras */
+  --bg-canvas: #FAFAFB;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #F4F5F7;
+  --bg-elevated: #FFFFFF;
+
+  /* Bordas */
+  --border-subtle: #E6E8EC;
+  --border-strong: #D0D5DD;
+
+  /* Tipografia */
+  --text-primary: #0F172A;
+  --text-secondary: #475569;
+  --text-muted: #64748B;
+  --text-inverse: #FFFFFF;
+
+  /* Assinatura da Marca — Violeta Elétrico (uso sólido, sem gradientes) */
+  --brand-primary: #6D28D9;
+  --brand-hover: #5B21B6;
+  --brand-soft: #F3EEFF;
+  --brand-border: #DDD6FE;
+  --brand-text: #5B21B6;
+
+  /* Cores Semânticas — Estoque, Faturas e Logística */
+  --semantic-success: #059669;
+  --semantic-success-soft: #ECFDF5;
+  --semantic-success-border: #A7F3D0;
+  --semantic-success-text: #065F46;
+
+  --semantic-warning: #D97706;
+  --semantic-warning-soft: #FFFBEB;
+  --semantic-warning-border: #FDE68A;
+  --semantic-warning-text: #92400E;
+
+  --semantic-danger: #DC2626;
+  --semantic-danger-soft: #FEF2F2;
+  --semantic-danger-border: #FECACA;
+  --semantic-danger-text: #991B1B;
+
+  --semantic-info: #0284C7;
+  --semantic-info-soft: #F0F9FF;
+  --semantic-info-border: #BAE6FD;
+  --semantic-info-text: #075985;
+
+  /* Famílias tipográficas */
+  --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Escala de espaçamento (grid 4px) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* Raios */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-full: 9999px;
+
+  /* Sombras arquiteturais (1px + micro-elevação) */
+  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 8px 24px -4px rgba(15, 23, 42, 0.08), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
+  --shadow-drawer: -12px 0 32px rgba(15, 23, 42, 0.12);
+
+  /* Foco acessível */
+  --focus-ring: 0 0 0 3px rgba(109, 40, 217, 0.22);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg-canvas: #0B0C10;
+  --bg-surface: #12141B;
+  --bg-subtle: #181B24;
+  --bg-elevated: #181B24;
+
+  --border-subtle: #232734;
+  --border-strong: #32374A;
+
+  --text-primary: #F8FAFC;
+  --text-secondary: #CBD5E1;
+  --text-muted: #94A3B8;
+  --text-inverse: #0B0C10;
+
+  --brand-primary: #8B5CF6;
+  --brand-hover: #7C3AED;
+  --brand-soft: rgba(139, 92, 246, 0.14);
+  --brand-border: rgba(139, 92, 246, 0.35);
+  --brand-text: #C4B5FD;
+
+  --semantic-success: #34D399;
+  --semantic-success-soft: rgba(52, 211, 153, 0.12);
+  --semantic-success-border: rgba(52, 211, 153, 0.3);
+  --semantic-success-text: #6EE7B7;
+
+  --semantic-warning: #FBBF24;
+  --semantic-warning-soft: rgba(251, 191, 36, 0.12);
+  --semantic-warning-border: rgba(251, 191, 36, 0.3);
+  --semantic-warning-text: #FDE68A;
+
+  --semantic-danger: #F87171;
+  --semantic-danger-soft: rgba(248, 113, 113, 0.12);
+  --semantic-danger-border: rgba(248, 113, 113, 0.3);
+  --semantic-danger-text: #FCA5A5;
+
+  --semantic-info: #38BDF8;
+  --semantic-info-soft: rgba(56, 189, 248, 0.12);
+  --semantic-info-border: rgba(56, 189, 248, 0.3);
+  --semantic-info-text: #7DD3FC;
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 12px 28px -4px rgba(0, 0, 0, 0.55);
+  --shadow-drawer: -12px 0 36px rgba(0, 0, 0, 0.65);
+
+  --focus-ring: 0 0 0 3px rgba(139, 92, 246, 0.32);
+}
+
+/* Utilitários base de tipografia */
+.sf-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.025em;
+}
+
+.sf-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}

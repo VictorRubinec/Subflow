@@ -1,0 +1,2712 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SubFlow — Brand Kit &amp; Design System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      color-scheme: light;
+      --bg-canvas: #FAFAFB;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F4F5F7;
+      --bg-elevated: #FFFFFF;
+      --border-subtle: #E6E8EC;
+      --border-strong: #D0D5DD;
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+      --text-inverse: #FFFFFF;
+      --brand-primary: #6D28D9;
+      --brand-hover: #5B21B6;
+      --brand-soft: #F3EEFF;
+      --brand-border: #DDD6FE;
+      --brand-text: #5B21B6;
+      --semantic-success: #059669;
+      --semantic-success-soft: #ECFDF5;
+      --semantic-success-border: #A7F3D0;
+      --semantic-success-text: #065F46;
+      --semantic-warning: #D97706;
+      --semantic-warning-soft: #FFFBEB;
+      --semantic-warning-border: #FDE68A;
+      --semantic-warning-text: #92400E;
+      --semantic-danger: #DC2626;
+      --semantic-danger-soft: #FEF2F2;
+      --semantic-danger-border: #FECACA;
+      --semantic-danger-text: #991B1B;
+      --semantic-info: #0284C7;
+      --semantic-info-soft: #F0F9FF;
+      --semantic-info-border: #BAE6FD;
+      --semantic-info-text: #075985;
+      --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+      --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-5: 20px;
+      --space-6: 24px;
+      --space-8: 32px;
+      --space-10: 40px;
+      --space-12: 48px;
+      --space-16: 64px;
+      --radius-xs: 4px;
+      --radius-sm: 6px;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+      --radius-full: 9999px;
+      --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 8px 24px -4px rgba(15, 23, 42, 0.08), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
+      --shadow-drawer: -12px 0 32px rgba(15, 23, 42, 0.12);
+      --focus-ring: 0 0 0 3px rgba(109, 40, 217, 0.22);
+    }
+
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --bg-canvas: #0B0C10;
+      --bg-surface: #12141B;
+      --bg-subtle: #181B24;
+      --bg-elevated: #181B24;
+      --border-subtle: #232734;
+      --border-strong: #32374A;
+      --text-primary: #F8FAFC;
+      --text-secondary: #CBD5E1;
+      --text-muted: #94A3B8;
+      --text-inverse: #0B0C10;
+      --brand-primary: #8B5CF6;
+      --brand-hover: #7C3AED;
+      --brand-soft: rgba(139, 92, 246, 0.14);
+      --brand-border: rgba(139, 92, 246, 0.35);
+      --brand-text: #C4B5FD;
+      --semantic-success: #34D399;
+      --semantic-success-soft: rgba(52, 211, 153, 0.12);
+      --semantic-success-border: rgba(52, 211, 153, 0.3);
+      --semantic-success-text: #6EE7B7;
+      --semantic-warning: #FBBF24;
+      --semantic-warning-soft: rgba(251, 191, 36, 0.12);
+      --semantic-warning-border: rgba(251, 191, 36, 0.3);
+      --semantic-warning-text: #FDE68A;
+      --semantic-danger: #F87171;
+      --semantic-danger-soft: rgba(248, 113, 113, 0.12);
+      --semantic-danger-border: rgba(248, 113, 113, 0.3);
+      --semantic-danger-text: #FCA5A5;
+      --semantic-info: #38BDF8;
+      --semantic-info-soft: rgba(56, 189, 248, 0.12);
+      --semantic-info-border: rgba(56, 189, 248, 0.3);
+      --semantic-info-text: #7DD3FC;
+      --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.25);
+      --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 12px 28px -4px rgba(0, 0, 0, 0.55);
+      --shadow-drawer: -12px 0 36px rgba(0, 0, 0, 0.65);
+      --focus-ring: 0 0 0 3px rgba(139, 92, 246, 0.32);
+    }
+
+    .sf-display { font-family: var(--font-display); letter-spacing: -0.025em; }
+    .sf-mono-num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.55;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    /* Topbar fixa */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: var(--bg-surface);
+      border-bottom: 1px solid var(--border-subtle);
+      backdrop-filter: blur(8px);
+    }
+
+    .topbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 var(--space-6);
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-4);
+    }
+
+    .brand-inline {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      text-decoration: none;
+      color: var(--text-primary);
+    }
+
+    .brand-inline-wordmark {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 17px;
+      letter-spacing: -0.03em;
+    }
+
+    .brand-inline-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      padding: 2px 7px;
+      border-radius: var(--radius-xs);
+      background-color: var(--brand-soft);
+      color: var(--brand-text);
+      border: 1px solid var(--brand-border);
+    }
+
+    .topbar-nav {
+      display: flex;
+      align-items: center;
+      gap: var(--space-1);
+    }
+
+    .topbar-nav a {
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .topbar-nav a:hover {
+      background-color: var(--bg-subtle);
+      color: var(--text-primary);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+    }
+
+    /* Container principal */
+    .page-shell {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: var(--space-10) var(--space-6) var(--space-16);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-16);
+    }
+
+    .hero-header {
+      padding-bottom: var(--space-8);
+      border-bottom: 1px solid var(--border-subtle);
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: var(--space-8);
+      align-items: end;
+    }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--brand-text);
+      margin-bottom: var(--space-2);
+    }
+
+    h1 {
+      font-family: var(--font-display);
+      font-size: 36px;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      margin: 0 0 var(--space-3);
+      font-weight: 800;
+    }
+
+    .hero-lead {
+      font-size: 16px;
+      color: var(--text-secondary);
+      margin: 0;
+      max-width: 62ch;
+    }
+
+    .hero-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--space-3);
+    }
+
+    .hero-meta-item {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: var(--space-3) var(--space-4);
+    }
+
+    .hero-meta-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-weight: 600;
+    }
+
+    .hero-meta-value {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-top: 2px;
+    }
+
+    /* Seções */
+    .ds-section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-6);
+      scroll-margin-top: 84px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-4);
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: var(--space-4);
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      margin: 0 0 4px;
+    }
+
+    .section-desc {
+      margin: 0;
+      color: var(--text-secondary);
+      font-size: 14px;
+    }
+
+    /* Cards & Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-4);
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-4);
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-4);
+    }
+
+    .surface-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: var(--space-5);
+      box-shadow: var(--shadow-xs);
+    }
+
+    .surface-card-title {
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 700;
+      margin: 0 0 var(--space-2);
+    }
+
+    /* Variações do Logo */
+    .logo-stage {
+      height: 120px;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border-subtle);
+      margin-bottom: var(--space-3);
+      position: relative;
+    }
+
+    .logo-stage--light {
+      background-color: #FFFFFF;
+      color: #0F172A;
+    }
+
+    .logo-stage--dark {
+      background-color: #0B0C10;
+      color: #F8FAFC;
+      border-color: #232734;
+    }
+
+    .logo-stage--brand {
+      background-color: #6D28D9;
+      color: #FFFFFF;
+      border-color: #5B21B6;
+    }
+
+    .logo-lockup {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-lockup span {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .clearspace-box {
+      border: 1px dashed var(--brand-border);
+      background-color: var(--brand-soft);
+      padding: 18px 26px;
+      border-radius: var(--radius-sm);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      position: relative;
+    }
+
+    .rules-list {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--text-secondary);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13px;
+    }
+
+    /* Swatches */
+    .swatch-group-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: var(--space-2);
+    }
+
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+      gap: var(--space-3);
+    }
+
+    .swatch-btn {
+      appearance: none;
+      text-align: left;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: var(--space-2);
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.12s ease;
+      color: inherit;
+      font-family: inherit;
+    }
+
+    .swatch-btn:hover {
+      border-color: var(--brand-primary);
+      transform: translateY(-1px);
+    }
+
+    .swatch-btn:focus-visible {
+      outline: none;
+      box-shadow: var(--focus-ring);
+    }
+
+    .swatch-color {
+      height: 52px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      margin-bottom: var(--space-2);
+    }
+
+    .swatch-name {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .swatch-token {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Tipografia */
+    .type-row {
+      display: grid;
+      grid-template-columns: 180px 1fr 160px;
+      align-items: center;
+      gap: var(--space-4);
+      padding: var(--space-4) 0;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .type-row:last-child {
+      border-bottom: none;
+    }
+
+    .type-meta {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* Botões */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      height: 36px;
+      padding: 0 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .btn:focus-visible {
+      outline: none;
+      box-shadow: var(--focus-ring);
+    }
+
+    .btn-sm {
+      height: 30px;
+      padding: 0 10px;
+      font-size: 12px;
+      border-radius: var(--radius-sm);
+    }
+
+    .btn-primary {
+      background-color: var(--brand-primary);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--brand-hover);
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background-color: var(--bg-subtle);
+    }
+
+    .btn-ghost {
+      background-color: transparent;
+      color: var(--text-secondary);
+    }
+
+    .btn-ghost:hover:not(:disabled) {
+      background-color: var(--bg-subtle);
+      color: var(--text-primary);
+    }
+
+    .btn-danger {
+      background-color: var(--semantic-danger);
+      color: #FFFFFF;
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      filter: brightness(0.92);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Badges Semânticos — Tag Técnica Minimalista (Linear / Vercel) */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 2px 7px;
+      border-radius: var(--radius-xs);
+      font-size: 11.5px;
+      font-weight: 500;
+      line-height: 1.4;
+      letter-spacing: -0.005em;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .badge-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 1.5px;
+      background-color: currentColor;
+      flex-shrink: 0;
+    }
+
+    .badge-mono {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0;
+    }
+
+    .badge-success {
+      background-color: var(--semantic-success-soft);
+      color: var(--semantic-success-text);
+      border-color: var(--semantic-success-border);
+    }
+
+    .badge-warning {
+      background-color: var(--semantic-warning-soft);
+      color: var(--semantic-warning-text);
+      border-color: var(--semantic-warning-border);
+    }
+
+    .badge-danger {
+      background-color: var(--semantic-danger-soft);
+      color: var(--semantic-danger-text);
+      border-color: var(--semantic-danger-border);
+    }
+
+    .badge-info {
+      background-color: var(--semantic-info-soft);
+      color: var(--semantic-info-text);
+      border-color: var(--semantic-info-border);
+    }
+
+    .badge-brand {
+      background-color: var(--brand-soft);
+      color: var(--brand-text);
+      border-color: var(--brand-border);
+    }
+
+    .badge-neutral {
+      background-color: var(--bg-subtle);
+      color: var(--text-secondary);
+      border-color: var(--border-subtle);
+    }
+
+    /* KPI Cards */
+    .kpi-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: var(--space-4) var(--space-5);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+
+    .kpi-label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .kpi-value {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .kpi-delta {
+      font-size: 12px;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .delta-up {
+      color: var(--semantic-success-text);
+      font-weight: 600;
+    }
+
+    /* Faixa de alerta acionável */
+    .alert-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-4);
+      padding: var(--space-3) var(--space-4);
+      border-radius: var(--radius-md);
+      background-color: var(--semantic-warning-soft);
+      border: 1px solid var(--semantic-warning-border);
+      color: var(--semantic-warning-text);
+    }
+
+    .alert-strip-content {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    /* Tabelas */
+    .table-wrap {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    table.sf-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    table.sf-table th {
+      text-align: left;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      background-color: var(--bg-subtle);
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    table.sf-table td {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      vertical-align: middle;
+    }
+
+    table.sf-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    table.sf-table tbody tr.clickable-row {
+      cursor: pointer;
+      transition: background-color 0.12s ease;
+    }
+
+    table.sf-table tbody tr.clickable-row:hover {
+      background-color: var(--bg-subtle);
+    }
+
+    .num-right {
+      text-align: right !important;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ======================================================================
+       Seção 5: Frame da Tela-Conceito SubFlow
+       ====================================================================== */
+    .concept-controls {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      background-color: var(--bg-subtle);
+      padding: 4px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .seg-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .seg-btn[aria-pressed="true"] {
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      box-shadow: var(--shadow-xs);
+    }
+
+    .app-frame {
+      background-color: var(--bg-canvas);
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      display: grid;
+      grid-template-columns: 236px 1fr;
+      min-height: 680px;
+    }
+
+    .app-sidebar {
+      background-color: var(--bg-surface);
+      border-right: 1px solid var(--border-subtle);
+      padding: var(--space-4);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-4);
+    }
+
+    .sidebar-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 8px 14px;
+      border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: var(--space-3);
+    }
+
+    .sidebar-brand-name {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: -0.03em;
+    }
+
+    .sidebar-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .sidebar-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: var(--radius-md);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      width: 100%;
+      text-align: left;
+      font-family: inherit;
+    }
+
+    .sidebar-item:hover {
+      background-color: var(--bg-subtle);
+      color: var(--text-primary);
+    }
+
+    .sidebar-item.is-active {
+      background-color: var(--brand-soft);
+      color: var(--brand-text);
+      font-weight: 600;
+    }
+
+    .sidebar-item-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .sidebar-count {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: var(--radius-full);
+      background-color: var(--bg-subtle);
+      color: var(--text-muted);
+    }
+
+    .sidebar-footer {
+      border-top: 1px solid var(--border-subtle);
+      padding-top: var(--space-3);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .avatar-circle {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--radius-full);
+      background-color: var(--brand-soft);
+      color: var(--brand-text);
+      border: 1px solid var(--brand-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .app-main {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .app-topbar {
+      height: 56px;
+      background-color: var(--bg-surface);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 0 var(--space-6);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-4);
+    }
+
+    .app-content {
+      padding: var(--space-6);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-5);
+    }
+
+    .app-page-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-4);
+      flex-wrap: wrap;
+    }
+
+    .app-page-title {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin: 0;
+    }
+
+    .app-page-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin: 2px 0 0;
+    }
+
+    /* Funil de produção 6 estágios */
+    .pipeline-strip {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: var(--space-2);
+    }
+
+    .pipeline-step {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: var(--space-3);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .pipeline-step-num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .pipeline-step-name {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .pipeline-step-val {
+      font-family: var(--font-mono);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--brand-text);
+    }
+
+    /* Checklist de integração */
+    .checklist-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 13px;
+    }
+
+    .checklist-item:last-child {
+      border-bottom: none;
+    }
+
+    /* Native Dialog como Side Drawer */
+    dialog.sf-drawer {
+      margin: 0 0 0 auto;
+      height: 100vh;
+      max-height: 100vh;
+      width: min(440px, 92vw);
+      border: none;
+      border-left: 1px solid var(--border-subtle);
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      padding: 0;
+      box-shadow: var(--shadow-drawer);
+    }
+
+    dialog.sf-drawer::backdrop {
+      background-color: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(2px);
+    }
+
+    .drawer-inner {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .drawer-header {
+      padding: var(--space-5);
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-4);
+    }
+
+    .drawer-body {
+      padding: var(--space-5);
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-5);
+    }
+
+    .drawer-footer {
+      padding: var(--space-4) var(--space-5);
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      justify-content: flex-end;
+      gap: var(--space-2);
+    }
+
+    .kv-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+      margin: 0;
+    }
+
+    .kv-row {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-4);
+      font-size: 13px;
+      padding-bottom: var(--space-2);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .kv-row dt {
+      color: var(--text-muted);
+    }
+
+    .kv-row dd {
+      margin: 0;
+      font-weight: 500;
+      text-align: right;
+    }
+
+    .timeline-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+      padding-left: 14px;
+      border-left: 2px solid var(--border-subtle);
+      margin-left: 6px;
+    }
+
+    .timeline-node {
+      position: relative;
+      font-size: 13px;
+    }
+
+    .timeline-node::before {
+      content: "";
+      position: absolute;
+      left: -20px;
+      top: 5px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: var(--brand-primary);
+      border: 2px solid var(--bg-surface);
+    }
+
+    /* Toast simples de cópia */
+    .copy-toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background-color: var(--text-primary);
+      color: var(--bg-surface);
+      padding: 8px 14px;
+      border-radius: var(--radius-md);
+      font-size: 12px;
+      font-weight: 500;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(6px);
+      transition: opacity 0.15s ease, transform 0.15s ease;
+      z-index: 60;
+    }
+
+    .copy-toast.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Galeria de KPIs & Gráficos */
+    .sub-heading {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 700;
+      margin: 8px 0 0;
+      color: var(--text-primary);
+    }
+
+    .kpi-spark-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-3);
+    }
+
+    .progress-track {
+      height: 5px;
+      width: 100%;
+      background-color: var(--bg-subtle);
+      border-radius: 2px;
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 2px;
+      background-color: var(--brand-primary);
+    }
+
+    .progress-fill--success {
+      background-color: var(--semantic-success);
+    }
+
+    .split-bar {
+      display: flex;
+      height: 8px;
+      width: 100%;
+      border-radius: 3px;
+      overflow: hidden;
+      gap: 2px;
+      margin: 6px 0;
+    }
+
+    .split-cols {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-3);
+      padding-top: var(--space-3);
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .split-col-label {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .split-col-val {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 13px;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .stat-strip {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      overflow: hidden;
+    }
+
+    .stat-strip-cell {
+      padding: var(--space-4) var(--space-5);
+      border-right: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .stat-strip-cell:last-child {
+      border-right: none;
+    }
+
+    .donut-wrap {
+      display: flex;
+      align-items: center;
+      gap: var(--space-6);
+      flex-wrap: wrap;
+    }
+
+    .chart-legend {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+      min-width: 180px;
+    }
+
+    .legend-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      gap: var(--space-3);
+    }
+
+    .legend-key {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-secondary);
+    }
+
+    .legend-swatch {
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    .stacked-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .stacked-bar {
+      display: flex;
+      height: 12px;
+      width: 100%;
+      border-radius: 3px;
+      overflow: hidden;
+      gap: 2px;
+    }
+
+    /* 4.1 Novos Componentes Registrados */
+    .rating-summary {
+      display: flex;
+      align-items: center;
+      gap: var(--space-5);
+      padding-bottom: var(--space-4);
+      border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: var(--space-3);
+    }
+
+    .rating-score {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 30px;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--text-primary);
+    }
+
+    .rating-bars {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .rating-bar-row {
+      display: grid;
+      grid-template-columns: 28px 1fr 32px;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .comment-item {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .comment-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .comment-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+    }
+
+    .comment-body {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin: 0;
+    }
+
+    .widget-config-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 13px;
+    }
+
+    .widget-config-row:last-child {
+      border-bottom: none;
+    }
+
+    /* Switch CSS puro */
+    .sf-switch {
+      position: relative;
+      display: inline-block;
+      width: 34px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+
+    .sf-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .sf-switch-track {
+      position: absolute;
+      inset: 0;
+      border-radius: var(--radius-full);
+      background-color: var(--border-strong);
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .sf-switch-track::before {
+      content: "";
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      left: 3px;
+      top: 3px;
+      border-radius: 50%;
+      background-color: #FFFFFF;
+      transition: transform 0.15s ease;
+    }
+
+    .sf-switch input:checked + .sf-switch-track {
+      background-color: var(--brand-primary);
+    }
+
+    .sf-switch input:checked + .sf-switch-track::before {
+      transform: translateX(14px);
+    }
+
+    .sf-switch input:disabled + .sf-switch-track {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+      padding: var(--space-3);
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+    }
+
+    .sf-input, .sf-select {
+      height: 32px;
+      padding: 0 10px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      color: var(--text-primary);
+      background-color: var(--bg-canvas);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+    }
+
+    .sf-input:focus, .sf-select:focus {
+      outline: none;
+      border-color: var(--brand-primary);
+      box-shadow: var(--focus-ring);
+    }
+
+    .empty-state {
+      border: 1px dashed var(--border-strong);
+      background-color: var(--bg-subtle);
+      border-radius: var(--radius-lg);
+      padding: var(--space-8) var(--space-6);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-2);
+    }
+
+    .empty-state-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-md);
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    @media (max-width: 960px) {
+      .hero-header, .grid-2, .grid-3, .grid-4, .app-frame, .stat-strip {
+        grid-template-columns: 1fr;
+      }
+      .stat-strip-cell {
+        border-right: none;
+        border-bottom: 1px solid var(--border-subtle);
+      }
+      .stat-strip-cell:last-child {
+        border-bottom: none;
+      }
+      .pipeline-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .topbar-nav {
+        display: none;
+      }
+      .type-row {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Topbar de navegação do Brand Kit -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#marca" class="brand-inline">
+        <svg viewBox="0 0 32 32" width="24" height="24" fill="none" aria-hidden="true">
+          <path d="M5 10.5C5 7.46243 7.46243 5 10.5 5H24.5C25.8807 5 27 6.11929 27 7.5V10C27 11.3807 25.8807 12.5 24.5 12.5H12.5C11.1193 12.5 10 13.6193 10 15V15.5H7.5C6.11929 15.5 5 14.3807 5 13V10.5Z" fill="#6D28D9" />
+          <path d="M27 21.5C27 24.5376 24.5376 27 21.5 27H7.5C6.11929 27 5 25.8807 5 24.5V22C5 20.6193 6.11929 19.5 7.5 19.5H19.5C20.8807 19.5 22 18.3807 22 17V16.5H24.5C25.8807 16.5 27 17.6193 27 19V21.5Z" fill="currentColor" />
+          <rect x="13" y="13.5" width="6" height="5" rx="1.5" fill="#6D28D9" />
+        </svg>
+        <span class="brand-inline-wordmark">SubFlow</span>
+        <span class="brand-inline-tag">Brand Kit v1.0</span>
+      </a>
+
+      <nav class="topbar-nav" aria-label="Seções do Design System">
+        <a href="#marca">Marca</a>
+        <a href="#cores">Cores &amp; Tokens</a>
+        <a href="#tipografia">Tipografia</a>
+        <a href="#componentes">Componentes</a>
+        <a href="#visualizacao">KPIs &amp; Gráficos</a>
+        <a href="#tela-conceito">Tela-Conceito</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <button id="theme-toggle" type="button" class="btn btn-secondary btn-sm" aria-label="Alternar tema claro e escuro">
+          Alternar para Dark Mode
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <!-- Hero -->
+    <section class="hero-header">
+      <div>
+        <div class="eyebrow">Identidade Visual &amp; Sistema de Interface</div>
+        <h1>SubFlow Design System</h1>
+        <p class="hero-lead">
+          Linguagem visual proprietária para uma plataforma B2B2C de <strong>Assinaturas, Billing com Split e Fulfillment</strong>. Projetada para clareza financeira, densidade operacional e percepção imediata de confiabilidade.
+        </p>
+      </div>
+      <div class="hero-meta-grid">
+        <div class="hero-meta-item">
+          <div class="hero-meta-label">Personalidade</div>
+          <div class="hero-meta-value">Moderna, precisa e arquitetural</div>
+        </div>
+        <div class="hero-meta-item">
+          <div class="hero-meta-label">Assinatura Cromática</div>
+          <div class="hero-meta-value">Violeta Elétrico + Neutros Frios</div>
+        </div>
+        <div class="hero-meta-item">
+          <div class="hero-meta-label">Modo Padrão</div>
+          <div class="hero-meta-value">Light-first com Dark opcional</div>
+        </div>
+        <div class="hero-meta-item">
+          <div class="hero-meta-label">Referências</div>
+          <div class="hero-meta-value">Stripe, Polar, Skio &amp; ShipBob</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seção 1: Marca & Posicionamento -->
+    <section id="marca" class="ds-section">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">1. Marca &amp; Posicionamento</h2>
+          <p class="section-desc">Reposicionamento completo para produto próprio de assinaturas físicas e cobrança recorrente.</p>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="surface-card">
+          <div class="logo-stage logo-stage--light">
+            <div class="logo-lockup">
+              <svg viewBox="0 0 32 32" width="32" height="32" fill="none" aria-hidden="true">
+                <path d="M5 10.5C5 7.46243 7.46243 5 10.5 5H24.5C25.8807 5 27 6.11929 27 7.5V10C27 11.3807 25.8807 12.5 24.5 12.5H12.5C11.1193 12.5 10 13.6193 10 15V15.5H7.5C6.11929 15.5 5 14.3807 5 13V10.5Z" fill="#6D28D9" />
+                <path d="M27 21.5C27 24.5376 24.5376 27 21.5 27H7.5C6.11929 27 5 25.8807 5 24.5V22C5 20.6193 6.11929 19.5 7.5 19.5H19.5C20.8807 19.5 22 18.3807 22 17V16.5H24.5C25.8807 16.5 27 17.6193 27 19V21.5Z" fill="#0F172A" />
+                <rect x="13" y="13.5" width="6" height="5" rx="1.5" fill="#6D28D9" />
+              </svg>
+              <span>SubFlow</span>
+            </div>
+          </div>
+          <div class="surface-card-title">Versão Principal (Fundo Claro)</div>
+          <p class="section-desc">Uso padrão em cabeçalhos, faturas, relatórios e login.</p>
+        </div>
+
+        <div class="surface-card">
+          <div class="logo-stage logo-stage--dark">
+            <div class="logo-lockup">
+              <svg viewBox="0 0 32 32" width="32" height="32" fill="none" aria-hidden="true">
+                <path d="M5 10.5C5 7.46243 7.46243 5 10.5 5H24.5C25.8807 5 27 6.11929 27 7.5V10C27 11.3807 25.8807 12.5 24.5 12.5H12.5C11.1193 12.5 10 13.6193 10 15V15.5H7.5C6.11929 15.5 5 14.3807 5 13V10.5Z" fill="#8B5CF6" />
+                <path d="M27 21.5C27 24.5376 24.5376 27 21.5 27H7.5C6.11929 27 5 25.8807 5 24.5V22C5 20.6193 6.11929 19.5 7.5 19.5H19.5C20.8807 19.5 22 18.3807 22 17V16.5H24.5C25.8807 16.5 27 17.6193 27 19V21.5Z" fill="#F8FAFC" />
+                <rect x="13" y="13.5" width="6" height="5" rx="1.5" fill="#8B5CF6" />
+              </svg>
+              <span>SubFlow</span>
+            </div>
+          </div>
+          <div class="surface-card-title">Versão Dark Mode</div>
+          <p class="section-desc">Contraste ajustado com violeta luminoso (#8B5CF6) sobre grafite.</p>
+        </div>
+
+        <div class="surface-card">
+          <div class="logo-stage logo-stage--brand">
+            <div class="logo-lockup">
+              <svg viewBox="0 0 32 32" width="32" height="32" fill="none" aria-hidden="true">
+                <path d="M5 10.5C5 7.46243 7.46243 5 10.5 5H24.5C25.8807 5 27 6.11929 27 7.5V10C27 11.3807 25.8807 12.5 24.5 12.5H12.5C11.1193 12.5 10 13.6193 10 15V15.5H7.5C6.11929 15.5 5 14.3807 5 13V10.5Z" fill="#FFFFFF" />
+                <path d="M27 21.5C27 24.5376 24.5376 27 21.5 27H7.5C6.11929 27 5 25.8807 5 24.5V22C5 20.6193 6.11929 19.5 7.5 19.5H19.5C20.8807 19.5 22 18.3807 22 17V16.5H24.5C25.8807 16.5 27 17.6193 27 19V21.5Z" fill="#DDD6FE" />
+                <rect x="13" y="13.5" width="6" height="5" rx="1.5" fill="#FFFFFF" />
+              </svg>
+              <span>SubFlow</span>
+            </div>
+          </div>
+          <div class="surface-card-title">Versão Monocromática (Marca)</div>
+          <p class="section-desc">Para materiais institucionais e telas de boas-vindas.</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="surface-card">
+          <div class="surface-card-title">Área de Respiro e Escalabilidade</div>
+          <p class="section-desc" style="margin-bottom: 14px;">Manter margem mínima equivalente à altura do nó central (16px) ao redor da marca. O símbolo reduz com legibilidade até 16px (favicon).</p>
+          <div class="clearspace-box">
+            <svg viewBox="0 0 32 32" width="24" height="24" fill="none" aria-hidden="true">
+              <path d="M5 10.5C5 7.46243 7.46243 5 10.5 5H24.5C25.8807 5 27 6.11929 27 7.5V10C27 11.3807 25.8807 12.5 24.5 12.5H12.5C11.1193 12.5 10 13.6193 10 15V15.5H7.5C6.11929 15.5 5 14.3807 5 13V10.5Z" fill="#6D28D9" />
+              <path d="M27 21.5C27 24.5376 24.5376 27 21.5 27H7.5C6.11929 27 5 25.8807 5 24.5V22C5 20.6193 6.11929 19.5 7.5 19.5H19.5C20.8807 19.5 22 18.3807 22 17V16.5H24.5C25.8807 16.5 27 17.6193 27 19V21.5Z" fill="currentColor" />
+              <rect x="13" y="13.5" width="6" height="5" rx="1.5" fill="#6D28D9" />
+            </svg>
+            <span style="font-family: var(--font-display); font-weight: 800; font-size: 18px; letter-spacing: -0.03em;">SubFlow</span>
+          </div>
+        </div>
+
+        <div class="surface-card">
+          <div class="surface-card-title">Diretrizes de Linguagem e Tom</div>
+          <ul class="rules-list">
+            <li><strong>Nome oficial:</strong> sempre <code>SubFlow</code>, sem sufixos de vendas ou termos genéricos.</li>
+            <li><strong>Tom na interface:</strong> direto, financeiro e operacional. Nunca exibir enums de código (ex.: usar <em>Falta insumo</em> e <em>Em retentativa</em>).</li>
+            <li><strong>Disciplina cromática:</strong> o violeta marca ações primárias e estados ativos; nunca usar gradientes decorativos em cards ou botões.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seção 2: Paleta & Tokens -->
+    <section id="cores" class="ds-section">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">2. Paleta de Cores &amp; Tokens CSS</h2>
+          <p class="section-desc">Clique em qualquer amostra para copiar o token CSS correspondente.</p>
+        </div>
+      </div>
+
+      <div>
+        <div class="swatch-group-label">Assinatura da Marca — Violeta Elétrico</div>
+        <div class="swatch-grid">
+          <button type="button" class="swatch-btn" data-copy="var(--brand-primary) /* #6D28D9 */">
+            <div class="swatch-color" style="background: var(--brand-primary);"></div>
+            <div class="swatch-name">Brand Primary</div>
+            <div class="swatch-token">--brand-primary · #6D28D9</div>
+          </button>
+          <button type="button" class="swatch-btn" data-copy="var(--brand-hover) /* #5B21B6 */">
+            <div class="swatch-color" style="background: var(--brand-hover);"></div>
+            <div class="swatch-name">Brand Hover</div>
+            <div class="swatch-token">--brand-hover · #5B21B6</div>
+          </button>
+          <button type="button" class="swatch-btn" data-copy="var(--brand-soft) /* #F3EEFF */">
+            <div class="swatch-color" style="background: var(--brand-soft);"></div>
+            <div class="swatch-name">Brand Soft Surface</div>
+            <div class="swatch-token">--brand-soft · #F3EEFF</div>
+          </button>
+          <button type="button" class="swatch-btn" data-copy="var(--brand-border) /* #DDD6FE */">
+            <div class="swatch-color" style="background: var(--brand-border);"></div>
+            <div class="swatch-name">Brand Border</div>
+            <div class="swatch-token">--brand-border · #DDD6FE</div>
+          </button>
+        </div>
+      </div>
+
+      <div>
+        <div class="swatch-group-label">Superfícies Neutras e Estrutura</div>
+        <div class="swatch-grid">
+          <button type="button" class="swatch-btn" data-copy="var(--bg-canvas)">
+            <div class="swatch-color" style="background: var(--bg-canvas);"></div>
+            <div class="swatch-name">Canvas</div>
+            <div class="swatch-token">--bg-canvas · #FAFAFB</div>
+          </button>
+          <button type="button" class="swatch-btn" data-copy="var(--bg-surface)">
+            <div class="swatch-color" style="background: var(--bg-surface);"></div>
+            <div class="swatch-name">Surface Card</div>
+            <div class="swatch-token">--bg-surface · #FFFFFF</div>
+          </button>
+          <button type="button" class="swatch-btn" data-copy="var(--bg-subtle)">
+            <div class="swatch-color" style="background: var(--bg-subtle);"></div>
+            <div class="swatch-name">Subtle Surface</div>
+            <div class="swatch-token">--bg-subtle · #F4F5F7</div>
+          </button>
+          <button type="button" class="swatch-btn" data-copy="var(--border-subtle)">
+            <div class="swatch-color" style="background: var(--border-subtle);"></div>
+            <div class="swatch-name">Border Subtle</div>
+            <div class="swatch-token">--border-subtle · #E6E8EC</div>
+          </button>
+          <button type="button" class="swatch-btn" data-copy="var(--text-primary)">
+            <div class="swatch-color" style="background: var(--text-primary);"></div>
+            <div class="swatch-name">Text Primary</div>
+            <div class="swatch-token">--text-primary · #0F172A</div>
+          </button>
+          <button type="button" class="swatch-btn" data-copy="var(--text-muted)">
+            <div class="swatch-color" style="background: var(--text-muted);"></div>
+            <div class="swatch-name">Text Muted</div>
+            <div class="swatch-token">--text-muted · #64748B</div>
+          </button>
+        </div>
+      </div>
+
+      <div>
+        <div class="swatch-group-label">Cores Semânticas (Financeiro, Estoque &amp; Logística)</div>
+        <div class="swatch-grid">
+          <button type="button" class="swatch-btn" data-copy="var(--semantic-success)">
+            <div class="swatch-color" style="background: var(--semantic-success);"></div>
+            <div class="swatch-name">Sucesso / Receita</div>
+            <div class="swatch-token">--semantic-success · #059669</div>
+          </button>
+          <button type="button" class="swatch-btn" data-copy="var(--semantic-warning)">
+            <div class="swatch-color" style="background: var(--semantic-warning);"></div>
+            <div class="swatch-name">Atenção / Estoque baixo</div>
+            <div class="swatch-token">--semantic-warning · #D97706</div>
+          </button>
+          <button type="button" class="swatch-btn" data-copy="var(--semantic-danger)">
+            <div class="swatch-color" style="background: var(--semantic-danger);"></div>
+            <div class="swatch-name">Crítico / Inadimplente</div>
+            <div class="swatch-token">--semantic-danger · #DC2626</div>
+          </button>
+          <button type="button" class="swatch-btn" data-copy="var(--semantic-info)">
+            <div class="swatch-color" style="background: var(--semantic-info);"></div>
+            <div class="swatch-name">Informativo / Em trânsito</div>
+            <div class="swatch-token">--semantic-info · #0284C7</div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seção 3: Tipografia -->
+    <section id="tipografia" class="ds-section">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">3. Tipografia &amp; Alinhamento Tabular</h2>
+          <p class="section-desc">Plus Jakarta Sans para títulos, Inter para interface e JetBrains Mono com tabular-nums para valores.</p>
+        </div>
+      </div>
+
+      <div class="surface-card">
+        <div class="type-row">
+          <div class="type-meta">Display / H1<br />36px · Bold 800</div>
+          <div class="sf-display" style="font-size: 32px; font-weight: 800;">Operação recorrente sem atrito</div>
+          <div class="type-meta">Plus Jakarta Sans</div>
+        </div>
+        <div class="type-row">
+          <div class="type-meta">Heading / H2<br />20px · Bold 700</div>
+          <div class="sf-display" style="font-size: 20px; font-weight: 700;">Fechamento de Ciclo · Dezembro 2026</div>
+          <div class="type-meta">Plus Jakarta Sans</div>
+        </div>
+        <div class="type-row">
+          <div class="type-meta">Body UI<br />14px · Regular 400</div>
+          <div>Acompanhe faturamento líquido, retentativas de cobrança e expedição em lote em tempo real.</div>
+          <div class="type-meta">Inter</div>
+        </div>
+        <div class="type-row">
+          <div class="type-meta">Tabular Numbers<br />14px · Mono 600</div>
+          <div class="sf-mono-num" style="display: flex; gap: 24px; flex-wrap: wrap;">
+            <span>MRR: R$ 48.920,00</span>
+            <span>Taxa MP: -R$ 1.956,80</span>
+            <span>Líquido: R$ 44.517,20</span>
+            <span>BR-849201-ME</span>
+          </div>
+          <div class="type-meta">JetBrains Mono</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seção 4: Componentes Essenciais -->
+    <section id="componentes" class="ds-section">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">4. Componentes Essenciais SubFlow</h2>
+          <p class="section-desc">Blocos base prontos para o novo front-end, com estados de negócio reais e inspeção em drawer lateral.</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="surface-card">
+          <div class="surface-card-title">Botões &amp; Hierarquia de Ação</div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px;">
+            <button type="button" class="btn btn-primary">Emitir lote de etiquetas</button>
+            <button type="button" class="btn btn-secondary">Exportar extrato</button>
+            <button type="button" class="btn btn-ghost">Ver detalhes</button>
+            <button type="button" class="btn btn-danger">Cancelar assinatura</button>
+            <button type="button" class="btn btn-primary" disabled>Indisponível</button>
+          </div>
+        </div>
+
+        <div class="surface-card">
+          <div class="surface-card-title">Badges — Tag Técnica Minimalista</div>
+          <p class="section-desc" style="font-size: 12px; margin-bottom: 10px;">Cantos de 4px, indicador quadrado de 5px e variante monoespaçada para códigos e ciclos.</p>
+          <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px;">
+            <span class="badge badge-success"><span class="badge-dot"></span>Ativa</span>
+            <span class="badge badge-success"><span class="badge-dot"></span>Estoque OK</span>
+            <span class="badge badge-warning"><span class="badge-dot"></span>Em retentativa</span>
+            <span class="badge badge-warning"><span class="badge-dot"></span>Estoque baixo</span>
+            <span class="badge badge-danger"><span class="badge-dot"></span>Inadimplente</span>
+            <span class="badge badge-danger"><span class="badge-dot"></span>Falta insumo</span>
+            <span class="badge badge-info"><span class="badge-dot"></span>Em trânsito</span>
+            <span class="badge badge-brand"><span class="badge-dot"></span>Etiqueta emitida</span>
+            <span class="badge badge-neutral">Pausada</span>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 6px; padding-top: 8px; border-top: 1px solid var(--border-subtle);">
+            <span class="badge badge-neutral badge-mono">DEZ/2026</span>
+            <span class="badge badge-brand badge-mono">LOTE-14</span>
+            <span class="badge badge-info badge-mono">BR-849201-ME</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- KPI Cards -->
+      <div class="grid-4">
+        <div class="kpi-card">
+          <div class="kpi-label"><span>Receita Recorrente (MRR)</span><span class="badge badge-brand">Ativo</span></div>
+          <div class="kpi-value">R$ 48.920,00</div>
+          <div class="kpi-delta"><span class="delta-up">+12,4%</span> vs. ciclo anterior</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label"><span>Ganho Líquido do Parceiro</span></div>
+          <div class="kpi-value">R$ 42.180,50</div>
+          <div class="kpi-delta">Já descontadas taxas e split</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label"><span>Entregas do Ciclo</span></div>
+          <div class="kpi-value">318 / 340</div>
+          <div class="kpi-delta">93,5% expedido no prazo</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label"><span>Retenção Mensal</span></div>
+          <div class="kpi-value">96,2%</div>
+          <div class="kpi-delta"><span class="delta-up">+0,8 p.p.</span> após régua Pix</div>
+        </div>
+      </div>
+
+      <!-- Faixa de alerta -->
+      <div class="alert-strip">
+        <div class="alert-strip-content">
+          <span class="badge badge-warning">Atenção operacional</span>
+          <span>2 pedidos aguardam reposição de insumo no kit mensal e 3 faturas estão em retentativa automática.</span>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="openDrawerForOrder('PED-2041')">Revisar exceções</button>
+      </div>
+
+      <!-- Tabela interativa -->
+      <div class="table-wrap">
+        <table class="sf-table">
+          <thead>
+            <tr>
+              <th>Pedido</th>
+              <th>Assinante</th>
+              <th>Plano</th>
+              <th>Cobrança</th>
+              <th>Estoque</th>
+              <th>Estágio</th>
+              <th class="num-right">Valor Líquido</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="clickable-row" onclick="openDrawerForOrder('PED-2041')">
+              <td class="sf-mono-num">PED-2041</td>
+              <td>Marina S. · São Paulo/SP</td>
+              <td>Clube Café Especial</td>
+              <td><span class="badge badge-success"><span class="badge-dot"></span>Pago</span></td>
+              <td><span class="badge badge-danger"><span class="badge-dot"></span>Falta insumo</span></td>
+              <td><span class="badge badge-neutral">Verif. de estoque</span></td>
+              <td class="num-right">R$ 114,90</td>
+            </tr>
+            <tr class="clickable-row" onclick="openDrawerForOrder('PED-2042')">
+              <td class="sf-mono-num">PED-2042</td>
+              <td>Rafael C. · Curitiba/PR</td>
+              <td>Kit Vinho Reserva</td>
+              <td><span class="badge badge-success"><span class="badge-dot"></span>Pago</span></td>
+              <td><span class="badge badge-success"><span class="badge-dot"></span>Estoque OK</span></td>
+              <td><span class="badge badge-brand"><span class="badge-dot"></span>Etiqueta emitida</span></td>
+              <td class="num-right">R$ 189,00</td>
+            </tr>
+            <tr class="clickable-row" onclick="openDrawerForOrder('PED-2043')">
+              <td class="sf-mono-num">PED-2043</td>
+              <td>Juliana M. · Belo Horizonte/MG</td>
+              <td>Clube Café Especial</td>
+              <td><span class="badge badge-warning"><span class="badge-dot"></span>Em retentativa</span></td>
+              <td><span class="badge badge-warning"><span class="badge-dot"></span>Estoque baixo</span></td>
+              <td><span class="badge badge-neutral">Aguardando pgto</span></td>
+              <td class="num-right">R$ 114,90</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="sub-heading">4.1 Novos Componentes Registrados (Visão Geral &amp; Customização)</div>
+
+      <div class="grid-2">
+        <!-- 1. Card de Satisfação & Comentários -->
+        <div class="surface-card">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px;">
+            <div class="surface-card-title" style="margin: 0;">Card de Satisfação &amp; Comentários</div>
+            <span class="badge badge-neutral badge-mono">128 avaliações</span>
+          </div>
+          <div class="rating-summary">
+            <div>
+              <div class="rating-score">4,8</div>
+              <div style="font-size: 11px; color: var(--text-muted); margin-top: 4px;">de 5,0 pontos</div>
+            </div>
+            <div class="rating-bars">
+              <div class="rating-bar-row"><span class="sf-mono-num">5★</span><div class="progress-track"><div class="progress-fill" style="width: 82%;"></div></div><span class="sf-mono-num">82%</span></div>
+              <div class="rating-bar-row"><span class="sf-mono-num">4★</span><div class="progress-track"><div class="progress-fill" style="width: 12%;"></div></div><span class="sf-mono-num">12%</span></div>
+              <div class="rating-bar-row"><span class="sf-mono-num">3★</span><div class="progress-track"><div class="progress-fill" style="width: 4%;"></div></div><span class="sf-mono-num">4%</span></div>
+              <div class="rating-bar-row"><span class="sf-mono-num">2★</span><div class="progress-track"><div class="progress-fill" style="width: 1%;"></div></div><span class="sf-mono-num">1%</span></div>
+              <div class="rating-bar-row"><span class="sf-mono-num">1★</span><div class="progress-track"><div class="progress-fill" style="width: 1%;"></div></div><span class="sf-mono-num">1%</span></div>
+            </div>
+          </div>
+          <div class="comment-item">
+            <div class="comment-head">
+              <strong>Marina S. · Clube Café Especial</strong>
+              <span class="badge badge-brand">Curadoria</span>
+            </div>
+            <p class="comment-body">Torra fresca e ficha de preparo bem clara. Chegou 2 dias antes do previsto.</p>
+          </div>
+          <div class="comment-item">
+            <div class="comment-head">
+              <strong>Rafael C. · Edição Reserva</strong>
+              <span class="badge badge-success">Embalagem</span>
+            </div>
+            <p class="comment-body">Caixa bem protegida e lacre intacto. Excelente experiência de entrega.</p>
+          </div>
+        </div>
+
+        <!-- 2. Seletor de Widgets (Personalizar Painel) -->
+        <div class="surface-card">
+          <div class="surface-card-title">Seletor de Widgets (Personalizar Painel)</div>
+          <p class="section-desc" style="font-size: 12px; margin-bottom: 10px;">Separa blocos obrigatórios do núcleo dos módulos opcionais do parceiro.</p>
+          <div class="widget-config-row">
+            <div>
+              <strong>KPIs Essenciais &amp; Evolução</strong>
+              <div style="font-size: 12px; color: var(--text-muted);">Assinantes, ganho líquido e entregas</div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <span class="badge badge-neutral">Obrigatório</span>
+              <label class="sf-switch"><input type="checkbox" checked disabled /><span class="sf-switch-track"></span></label>
+            </div>
+          </div>
+          <div class="widget-config-row">
+            <div>
+              <strong>Satisfação &amp; Comentários</strong>
+              <div style="font-size: 12px; color: var(--text-muted);">Nota do serviço e feedback recente</div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <span class="badge badge-brand">Opcional</span>
+              <label class="sf-switch"><input type="checkbox" checked /><span class="sf-switch-track"></span></label>
+            </div>
+          </div>
+          <div class="widget-config-row">
+            <div>
+              <strong>Cobranças em Recuperação</strong>
+              <div style="font-size: 12px; color: var(--text-muted);">Faturas em retentativa automática</div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <span class="badge badge-neutral">Opcional</span>
+              <label class="sf-switch"><input type="checkbox" /><span class="sf-switch-track"></span></label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <!-- 3. Barra de Filtros & Período -->
+        <div class="surface-card" style="display: flex; flex-direction: column; justify-content: space-between; gap: 12px;">
+          <div>
+            <div class="surface-card-title">Barra de Filtros &amp; Período</div>
+            <p class="section-desc" style="font-size: 12px; margin-bottom: 12px;">Padrão único para recortes de ciclo, busca textual e tags rápidas.</p>
+          </div>
+          <div class="filter-bar">
+            <select class="sf-select" aria-label="Selecionar período">
+              <option>Ciclo Dez/2026</option>
+              <option>Últimos 30 dias</option>
+              <option>Últimos 6 meses</option>
+            </select>
+            <input type="search" class="sf-input" placeholder="Buscar assinante ou pedido..." style="flex: 1; min-width: 160px;" />
+            <span class="badge badge-brand">Somente ativos</span>
+            <span class="badge badge-neutral">Pix</span>
+          </div>
+        </div>
+
+        <!-- 4. Empty State -->
+        <div class="empty-state">
+          <div class="empty-state-icon" aria-hidden="true">
+            <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6">
+              <rect x="3" y="4" width="14" height="12" rx="2" />
+              <line x1="7" y1="9" x2="13" y2="9" />
+              <line x1="7" y1="12" x2="11" y2="12" />
+            </svg>
+          </div>
+          <div style="font-family: var(--font-display); font-weight: 700; font-size: 14px;">Nenhum widget opcional ativo</div>
+          <p class="section-desc" style="font-size: 12px; max-width: 38ch;">Personalize esta área adicionando módulos de satisfação, meios de pagamento ou recuperação.</p>
+          <button type="button" class="btn btn-secondary btn-sm">Personalizar painel</button>
+        </div>
+      </div>
+
+      <!-- 5. Sidebar Retrabalhada & Centro de Usuário -->
+      <div class="surface-card">
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; flex-wrap: wrap; gap: 8px;">
+          <div>
+            <div class="surface-card-title" style="margin: 0;">Sidebar Retrabalhada &amp; Centro de Usuário (Sem Topbar)</div>
+            <p class="section-desc" style="font-size: 12px; margin-top: 2px;">Navegação lateral única com grupos curtos (Operação / Gestão), contexto do clube e menu de perfil no rodapé.</p>
+          </div>
+          <span class="badge badge-brand">Navegação v2</span>
+        </div>
+        <div class="grid-3">
+          <div style="padding: 12px; border: 1px solid var(--border-subtle); border-radius: var(--radius-md); background: var(--bg-canvas);">
+            <div class="swatch-group-label" style="margin-bottom: 6px;">1. Topo &amp; Contexto</div>
+            <p class="section-desc" style="font-size: 12px;">Logo <strong>SubFlow</strong> + botão de recolher + chip do clube ativo (<em>Café Raiz Clube · Parceiro</em>).</p>
+          </div>
+          <div style="padding: 12px; border: 1px solid var(--border-subtle); border-radius: var(--radius-md); background: var(--bg-canvas);">
+            <div class="swatch-group-label" style="margin-bottom: 6px;">2. Grupos Curtos</div>
+            <p class="section-desc" style="font-size: 12px;"><strong>Operação:</strong> Visão Geral, Assinantes, Entregas, Avaliações. <strong>Gestão:</strong> Financeiro, Integrações.</p>
+          </div>
+          <div style="padding: 12px; border: 1px solid var(--border-subtle); border-radius: var(--radius-md); background: var(--bg-canvas);">
+            <div class="swatch-group-label" style="margin-bottom: 6px;">3. Notificações &amp; Centro de Usuário</div>
+            <p class="section-desc" style="font-size: 12px;">Status <em>Split ativo</em>, sino de <em>Notificações</em> por categoria, atalho <em>Configurações</em> e popover do usuário (Perfil, Geral, Tema, Sair).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seção 4B: Galeria Comparativa de KPIs & Gráficos -->
+    <section id="visualizacao" class="ds-section">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">5. Galeria Comparativa de KPIs &amp; Gráficos</h2>
+          <p class="section-desc">Modelos alternativos de indicadores e visualização de dados para você escolher a direção do novo dashboard.</p>
+        </div>
+      </div>
+
+      <div class="sub-heading">5.1 Estilos de KPIs</div>
+
+      <!-- Modelos A e B -->
+      <div class="grid-4">
+        <!-- Modelo A: Sparkline -->
+        <div class="kpi-card">
+          <div class="kpi-label"><span>Modelo A · MRR c/ Sparkline</span><span class="badge badge-brand badge-mono">+12,4%</span></div>
+          <div class="kpi-spark-row">
+            <div class="kpi-value">R$ 48.920</div>
+            <svg viewBox="0 0 84 28" width="84" height="28" fill="none" aria-hidden="true">
+              <polyline points="2,24 16,20 30,22 44,14 58,15 72,8 82,4" stroke="var(--brand-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="82" cy="4" r="2.5" fill="var(--brand-primary)" />
+            </svg>
+          </div>
+          <div class="kpi-delta">Tendência dos últimos 7 ciclos</div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-label"><span>Modelo A · Assinantes Ativos</span><span class="badge badge-success badge-mono">+19</span></div>
+          <div class="kpi-spark-row">
+            <div class="kpi-value">340</div>
+            <svg viewBox="0 0 84 28" width="84" height="28" fill="none" aria-hidden="true">
+              <polyline points="2,22 16,21 30,18 44,19 58,12 72,9 82,6" stroke="var(--semantic-success)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="82" cy="6" r="2.5" fill="var(--semantic-success)" />
+            </svg>
+          </div>
+          <div class="kpi-delta">Retenção atual de 96,2%</div>
+        </div>
+
+        <!-- Modelo B: Barra de Progresso -->
+        <div class="kpi-card">
+          <div class="kpi-label"><span>Modelo B · Meta de MRR</span><span class="sf-mono-num" style="font-size: 12px;">82%</span></div>
+          <div class="kpi-value">R$ 48.920</div>
+          <div class="progress-track">
+            <div class="progress-fill" style="width: 82%;"></div>
+          </div>
+          <div class="kpi-delta">Alvo mensal: R$ 60.000,00</div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-label"><span>Modelo B · Expedição do Ciclo</span><span class="sf-mono-num" style="font-size: 12px;">93,5%</span></div>
+          <div class="kpi-value">318 / 340</div>
+          <div class="progress-track">
+            <div class="progress-fill progress-fill--success" style="width: 93.5%;"></div>
+          </div>
+          <div class="kpi-delta">22 pacotes em preparação</div>
+        </div>
+      </div>
+
+      <!-- Modelo C: Breakdown Split + Modelo D: Stat Strip -->
+      <div class="grid-2">
+        <div class="kpi-card">
+          <div class="kpi-label"><span>Modelo C · Breakdown Financeiro (Split)</span><span class="badge badge-neutral badge-mono">CICLO DEZ</span></div>
+          <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px;">
+            <div class="kpi-value">R$ 56.400,00</div>
+            <span style="font-size: 12px; color: var(--text-muted);">Faturamento bruto</span>
+          </div>
+          <div class="split-bar" aria-label="Proporção do split financeiro">
+            <div style="width: 86%; background: var(--brand-primary);" title="Ganho Líquido Parceiro 86%"></div>
+            <div style="width: 10%; background: var(--text-muted);" title="Taxa SubFlow 10%"></div>
+            <div style="width: 4%; background: var(--semantic-info);" title="Taxa Mercado Pago 4%"></div>
+          </div>
+          <div class="split-cols">
+            <div>
+              <div class="split-col-label">Líquido Parceiro (86%)</div>
+              <div class="split-col-val" style="color: var(--brand-text);">R$ 48.504,00</div>
+            </div>
+            <div>
+              <div class="split-col-label">Taxa SubFlow (10%)</div>
+              <div class="split-col-val">R$ 5.640,00</div>
+            </div>
+            <div>
+              <div class="split-col-label">Taxa Gateway (4%)</div>
+              <div class="split-col-val">R$ 2.256,00</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 10px; justify-content: center;">
+          <div style="font-size: 12px; font-weight: 600; color: var(--text-muted);">Modelo D · Stat Strip Compacto (estilo Vercel / Polar)</div>
+          <div class="stat-strip">
+            <div class="stat-strip-cell">
+              <span class="kpi-label">Receita Líquida</span>
+              <span class="kpi-value" style="font-size: 19px;">R$ 42,1k</span>
+              <span class="kpi-delta"><span class="delta-up">+14%</span></span>
+            </div>
+            <div class="stat-strip-cell">
+              <span class="kpi-label">Ticket Médio</span>
+              <span class="kpi-value" style="font-size: 19px;">R$ 119,50</span>
+              <span class="kpi-delta">Plano padrão</span>
+            </div>
+            <div class="stat-strip-cell">
+              <span class="kpi-label">Churn Mensal</span>
+              <span class="kpi-value" style="font-size: 19px;">3,8%</span>
+              <span class="kpi-delta"><span class="delta-up">-0,6 p.p.</span></span>
+            </div>
+            <div class="stat-strip-cell">
+              <span class="kpi-label">Prazo Envio</span>
+              <span class="kpi-value" style="font-size: 19px;">1,4 d</span>
+              <span class="kpi-delta">Média útil</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sub-heading">5.2 Estilos de Gráficos</div>
+
+      <div class="grid-2">
+        <!-- Gráfico 1: Linha + Área Translúcida -->
+        <div class="surface-card">
+          <div class="surface-card-title">Gráfico 1 · Linha + Área Translúcida (Evolução MRR)</div>
+          <p class="section-desc" style="font-size: 12px; margin-bottom: 12px;">Leitura contínua de crescimento sem ruído visual ou gradientes saturados.</p>
+          <svg viewBox="0 0 460 175" width="100%" height="175" role="img" aria-label="Gráfico de linha com área translúcida">
+            <line x1="36" y1="140" x2="444" y2="140" stroke="var(--border-subtle)" stroke-width="1" />
+            <line x1="36" y1="95" x2="444" y2="95" stroke="var(--border-subtle)" stroke-dasharray="3 3" stroke-width="1" />
+            <line x1="36" y1="50" x2="444" y2="50" stroke="var(--border-subtle)" stroke-dasharray="3 3" stroke-width="1" />
+            <text x="6" y="144" font-size="10" fill="var(--text-muted)">20k</text>
+            <text x="6" y="99" font-size="10" fill="var(--text-muted)">35k</text>
+            <text x="6" y="54" font-size="10" fill="var(--text-muted)">50k</text>
+            <polygon points="56,112 130,98 204,88 278,68 352,56 426,38 426,140 56,140" fill="var(--brand-primary)" fill-opacity="0.10" />
+            <polyline points="56,112 130,98 204,88 278,68 352,56 426,38" fill="none" stroke="var(--brand-primary)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="56" cy="112" r="3.5" fill="var(--bg-surface)" stroke="var(--brand-primary)" stroke-width="2" />
+            <circle cx="130" cy="98" r="3.5" fill="var(--bg-surface)" stroke="var(--brand-primary)" stroke-width="2" />
+            <circle cx="204" cy="88" r="3.5" fill="var(--bg-surface)" stroke="var(--brand-primary)" stroke-width="2" />
+            <circle cx="278" cy="68" r="3.5" fill="var(--bg-surface)" stroke="var(--brand-primary)" stroke-width="2" />
+            <circle cx="352" cy="56" r="3.5" fill="var(--bg-surface)" stroke="var(--brand-primary)" stroke-width="2" />
+            <circle cx="426" cy="38" r="4" fill="var(--brand-primary)" />
+            <text x="56" y="158" font-size="11" fill="var(--text-muted)" text-anchor="middle">Jul</text>
+            <text x="130" y="158" font-size="11" fill="var(--text-muted)" text-anchor="middle">Ago</text>
+            <text x="204" y="158" font-size="11" fill="var(--text-muted)" text-anchor="middle">Set</text>
+            <text x="278" y="158" font-size="11" fill="var(--text-muted)" text-anchor="middle">Out</text>
+            <text x="352" y="158" font-size="11" fill="var(--text-muted)" text-anchor="middle">Nov</text>
+            <text x="426" y="158" font-size="11" fill="var(--text-muted)" text-anchor="middle">Dez</text>
+          </svg>
+        </div>
+
+        <!-- Gráfico 2: Donut (Rosca) -->
+        <div class="surface-card">
+          <div class="surface-card-title">Gráfico 2 · Rosca (Meios de Pagamento)</div>
+          <p class="section-desc" style="font-size: 12px; margin-bottom: 14px;">Distribuição de volume aprovado entre Cartão, Pix e Boleto.</p>
+          <div class="donut-wrap">
+            <svg viewBox="0 0 140 140" width="140" height="140" role="img" aria-label="Distribuição por meio de pagamento">
+              <circle cx="70" cy="70" r="52" fill="none" stroke="var(--bg-subtle)" stroke-width="18" />
+              <!-- Cartão 62% -> 0.62 * 326.7 = 202.5 -->
+              <circle cx="70" cy="70" r="52" fill="none" stroke="var(--brand-primary)" stroke-width="18" stroke-dasharray="202.5 326.7" transform="rotate(-90 70 70)" />
+              <!-- Pix 28% -> 0.28 * 326.7 = 91.5 -->
+              <circle cx="70" cy="70" r="52" fill="none" stroke="var(--semantic-success)" stroke-width="18" stroke-dasharray="91.5 326.7" stroke-dashoffset="-202.5" transform="rotate(-90 70 70)" />
+              <!-- Boleto 10% -> 0.10 * 326.7 = 32.7 -->
+              <circle cx="70" cy="70" r="52" fill="none" stroke="var(--semantic-warning)" stroke-width="18" stroke-dasharray="32.7 326.7" stroke-dashoffset="-294" transform="rotate(-90 70 70)" />
+              <text x="70" y="67" text-anchor="middle" font-family="var(--font-mono)" font-size="16" font-weight="700" fill="var(--text-primary)">340</text>
+              <text x="70" y="83" text-anchor="middle" font-size="10" fill="var(--text-muted)">cobranças</text>
+            </svg>
+            <div class="chart-legend">
+              <div class="legend-row">
+                <span class="legend-key"><span class="legend-swatch" style="background: var(--brand-primary);"></span>Cartão de Crédito</span>
+                <span class="sf-mono-num" style="font-weight: 600;">62%</span>
+              </div>
+              <div class="legend-row">
+                <span class="legend-key"><span class="legend-swatch" style="background: var(--semantic-success);"></span>Pix Recorrente</span>
+                <span class="sf-mono-num" style="font-weight: 600;">28%</span>
+              </div>
+              <div class="legend-row">
+                <span class="legend-key"><span class="legend-swatch" style="background: var(--semantic-warning);"></span>Boleto Bancário</span>
+                <span class="sf-mono-num" style="font-weight: 600;">10%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Gráfico 3: Barras Empilhadas Horizontais -->
+        <div class="surface-card" style="display: flex; flex-direction: column; gap: 18px;">
+          <div>
+            <div class="surface-card-title">Gráfico 3 · Barras Empilhadas (Saúde &amp; Composição)</div>
+            <p class="section-desc" style="font-size: 12px;">Ideal para resumir proporções sem ocupar altura vertical no painel.</p>
+          </div>
+
+          <div class="stacked-group">
+            <div style="display: flex; justify-content: space-between; font-size: 12px; font-weight: 600;">
+              <span>Saúde da Base de Assinantes</span>
+              <span class="sf-mono-num" style="color: var(--text-muted);">340 total</span>
+            </div>
+            <div class="stacked-bar">
+              <div style="width: 84%; background: var(--semantic-success);"></div>
+              <div style="width: 7%; background: var(--semantic-warning);"></div>
+              <div style="width: 5%; background: var(--border-strong);"></div>
+              <div style="width: 4%; background: var(--semantic-danger);"></div>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--text-secondary);">
+              <span class="legend-key"><span class="legend-swatch" style="background: var(--semantic-success);"></span>Ativas 84%</span>
+              <span class="legend-key"><span class="legend-swatch" style="background: var(--semantic-warning);"></span>Retentativa 7%</span>
+              <span class="legend-key"><span class="legend-swatch" style="background: var(--border-strong);"></span>Pausadas 5%</span>
+              <span class="legend-key"><span class="legend-swatch" style="background: var(--semantic-danger);"></span>Inadimplentes 4%</span>
+            </div>
+          </div>
+
+          <div class="stacked-group">
+            <div style="display: flex; justify-content: space-between; font-size: 12px; font-weight: 600;">
+              <span>Status de Expedição do Ciclo</span>
+              <span class="sf-mono-num" style="color: var(--text-muted);">318 expedidos</span>
+            </div>
+            <div class="stacked-bar">
+              <div style="width: 63%; background: var(--brand-primary);"></div>
+              <div style="width: 25%; background: var(--semantic-info);"></div>
+              <div style="width: 10%; background: var(--border-strong);"></div>
+              <div style="width: 2%; background: var(--semantic-danger);"></div>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--text-secondary);">
+              <span class="legend-key"><span class="legend-swatch" style="background: var(--brand-primary);"></span>Entregue 63%</span>
+              <span class="legend-key"><span class="legend-swatch" style="background: var(--semantic-info);"></span>Em trânsito 25%</span>
+              <span class="legend-key"><span class="legend-swatch" style="background: var(--border-strong);"></span>Produção 10%</span>
+              <span class="legend-key"><span class="legend-swatch" style="background: var(--semantic-danger);"></span>Bloqueio 2%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Gráfico 4: Barras Agrupadas -->
+        <div class="surface-card">
+          <div class="surface-card-title">Gráfico 4 · Barras Agrupadas (Bruto vs. Líquido)</div>
+          <p class="section-desc" style="font-size: 12px; margin-bottom: 12px;">Comparação direta mês a mês entre receita bruta e repasse líquido.</p>
+          <svg viewBox="0 0 460 165" width="100%" height="165" role="img" aria-label="Barras agrupadas de faturamento bruto versus líquido">
+            <line x1="24" y1="135" x2="444" y2="135" stroke="var(--border-subtle)" stroke-width="1" />
+            <line x1="24" y1="90" x2="444" y2="90" stroke="var(--border-subtle)" stroke-dasharray="3 3" stroke-width="1" />
+            <line x1="24" y1="45" x2="444" y2="45" stroke="var(--border-subtle)" stroke-dasharray="3 3" stroke-width="1" />
+            <rect x="42" y="74" width="18" height="61" rx="2" fill="var(--border-strong)" />
+            <rect x="64" y="86" width="18" height="49" rx="2" fill="var(--brand-primary)" />
+            <text x="62" y="153" font-size="11" fill="var(--text-muted)" text-anchor="middle">Jul</text>
+            <rect x="110" y="64" width="18" height="71" rx="2" fill="var(--border-strong)" />
+            <rect x="132" y="78" width="18" height="57" rx="2" fill="var(--brand-primary)" />
+            <text x="130" y="153" font-size="11" fill="var(--text-muted)" text-anchor="middle">Ago</text>
+            <rect x="178" y="56" width="18" height="79" rx="2" fill="var(--border-strong)" />
+            <rect x="200" y="70" width="18" height="65" rx="2" fill="var(--brand-primary)" />
+            <text x="198" y="153" font-size="11" fill="var(--text-muted)" text-anchor="middle">Set</text>
+            <rect x="246" y="44" width="18" height="91" rx="2" fill="var(--border-strong)" />
+            <rect x="268" y="59" width="18" height="76" rx="2" fill="var(--brand-primary)" />
+            <text x="266" y="153" font-size="11" fill="var(--text-muted)" text-anchor="middle">Out</text>
+            <rect x="314" y="34" width="18" height="101" rx="2" fill="var(--border-strong)" />
+            <rect x="336" y="50" width="18" height="85" rx="2" fill="var(--brand-primary)" />
+            <text x="334" y="153" font-size="11" fill="var(--text-muted)" text-anchor="middle">Nov</text>
+            <rect x="382" y="22" width="18" height="113" rx="2" fill="var(--border-strong)" />
+            <rect x="404" y="40" width="18" height="95" rx="2" fill="var(--brand-primary)" />
+            <text x="402" y="153" font-size="11" fill="var(--text-muted)" text-anchor="middle">Dez</text>
+          </svg>
+          <div style="display: flex; gap: 16px; font-size: 12px; color: var(--text-muted);">
+            <span class="legend-key"><span class="legend-swatch" style="background: var(--border-strong);"></span>Faturamento Bruto</span>
+            <span class="legend-key"><span class="legend-swatch" style="background: var(--brand-primary);"></span>Ganho Líquido</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Gráfico 5: Níveis de Assinatura (2 Tiers — Barra + Rosca Pequena) -->
+      <div class="surface-card">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; flex-wrap: wrap;">
+          <div>
+            <div class="surface-card-title" style="margin: 0;">Gráfico 5 · Níveis de Assinatura (2 Tiers — Barra + Rosca Pequena)</div>
+            <p class="section-desc" style="font-size: 12px; margin-top: 2px;">Modelo dedicado para clubes com dois níveis de assinatura: porcentagem do total em barra + separação na rosca pequena.</p>
+          </div>
+          <span class="badge badge-brand badge-mono">340 ativos</span>
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: center;">
+          <div style="display: flex; flex-direction: column; gap: 12px;">
+            <div class="stacked-bar" style="height: 10px;">
+              <div style="width: 65.9%; background: var(--brand-primary);"></div>
+              <div style="width: 34.1%; background: var(--semantic-info);"></div>
+            </div>
+            <div>
+              <div style="display: flex; justify-content: space-between; font-size: 12.5px; margin-bottom: 4px;">
+                <span class="legend-key"><span class="legend-swatch" style="background: var(--brand-primary);"></span><strong>Nível 1 · Essencial</strong></span>
+                <span class="sf-mono-num"><strong>65,9%</strong> <span style="color: var(--text-muted);">(224)</span></span>
+              </div>
+              <div class="progress-track"><div class="progress-fill" style="width: 65.9%;"></div></div>
+            </div>
+            <div>
+              <div style="display: flex; justify-content: space-between; font-size: 12.5px; margin-bottom: 4px;">
+                <span class="legend-key"><span class="legend-swatch" style="background: var(--semantic-info);"></span><strong>Nível 2 · Reserva</strong></span>
+                <span class="sf-mono-num"><strong>34,1%</strong> <span style="color: var(--text-muted);">(116)</span></span>
+              </div>
+              <div class="progress-track"><div class="progress-fill" style="width: 34.1%; background: var(--semantic-info);"></div></div>
+            </div>
+          </div>
+          <svg viewBox="0 0 112 112" width="112" height="112" role="img" aria-label="Rosca pequena de dois níveis">
+            <circle cx="56" cy="56" r="42" fill="none" stroke="var(--bg-subtle)" stroke-width="14" />
+            <circle cx="56" cy="56" r="42" fill="none" stroke="var(--brand-primary)" stroke-width="14" stroke-dasharray="173.9 263.89" transform="rotate(-90 56 56)" />
+            <circle cx="56" cy="56" r="42" fill="none" stroke="var(--semantic-info)" stroke-width="14" stroke-dasharray="90.0 263.89" stroke-dashoffset="-173.9" transform="rotate(-90 56 56)" />
+            <text x="56" y="54" text-anchor="middle" font-family="var(--font-mono)" font-size="14" font-weight="700" fill="var(--text-primary)">340</text>
+            <text x="56" y="68" text-anchor="middle" font-size="9.5" fill="var(--text-muted)">ativos</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seção 6: Tela-Conceito Completa -->
+    <section id="tela-conceito" class="ds-section">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">6. Tela-Conceito do Produto (Preview de Alta Fidelidade)</h2>
+          <p class="section-desc">Arquitetura limpa com apenas os 6 módulos reais do SubFlow e alternância entre a visão do Parceiro e da Operação.</p>
+        </div>
+        <div class="concept-controls" role="group" aria-label="Alternar visão da tela-conceito">
+          <button type="button" class="seg-btn" id="btn-view-partner" aria-pressed="true">Visão Parceiro</button>
+          <button type="button" class="seg-btn" id="btn-view-ops" aria-pressed="false">Visão Operação</button>
+        </div>
+      </div>
+
+      <div class="app-frame">
+        <!-- Sidebar limpa SubFlow -->
+        <aside class="app-sidebar">
+          <div>
+            <div class="sidebar-brand">
+              <svg viewBox="0 0 32 32" width="22" height="22" fill="none" aria-hidden="true">
+                <path d="M5 10.5C5 7.46243 7.46243 5 10.5 5H24.5C25.8807 5 27 6.11929 27 7.5V10C27 11.3807 25.8807 12.5 24.5 12.5H12.5C11.1193 12.5 10 13.6193 10 15V15.5H7.5C6.11929 15.5 5 14.3807 5 13V10.5Z" fill="#6D28D9" />
+                <path d="M27 21.5C27 24.5376 24.5376 27 21.5 27H7.5C6.11929 27 5 25.8807 5 24.5V22C5 20.6193 6.11929 19.5 7.5 19.5H19.5C20.8807 19.5 22 18.3807 22 17V16.5H24.5C25.8807 16.5 27 17.6193 27 19V21.5Z" fill="currentColor" />
+                <rect x="13" y="13.5" width="6" height="5" rx="1.5" fill="#6D28D9" />
+              </svg>
+              <span class="sidebar-brand-name">SubFlow</span>
+            </div>
+
+            <nav class="sidebar-nav" aria-label="Navegação principal do aplicativo">
+              <button type="button" class="sidebar-item is-active">
+                <span class="sidebar-item-left">Visão Geral</span>
+              </button>
+              <button type="button" class="sidebar-item">
+                <span class="sidebar-item-left">Produção &amp; Envios</span>
+                <span class="sidebar-count">18</span>
+              </button>
+              <button type="button" class="sidebar-item">
+                <span class="sidebar-item-left">Assinantes</span>
+                <span class="sidebar-count">340</span>
+              </button>
+              <button type="button" class="sidebar-item">
+                <span class="sidebar-item-left">Financeiro</span>
+              </button>
+              <button type="button" class="sidebar-item">
+                <span class="sidebar-item-left">Integrações</span>
+              </button>
+              <button type="button" class="sidebar-item">
+                <span class="sidebar-item-left">Configurações</span>
+              </button>
+            </nav>
+          </div>
+
+          <div class="sidebar-footer">
+            <div class="avatar-circle" id="concept-avatar">CR</div>
+            <div style="min-width: 0;">
+              <div id="concept-user-name" style="font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Café Raiz Clube</div>
+              <div id="concept-user-role" style="font-size: 11px; color: var(--text-muted);">Portal do Parceiro</div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Área Principal -->
+        <div class="app-main">
+          <div class="app-topbar">
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <span class="badge badge-neutral" id="concept-scope-badge">Ciclo Dez/2026</span>
+              <span style="font-size: 12px; color: var(--text-muted);" id="concept-sync-note">Split Mercado Pago conectado</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <button type="button" class="btn btn-secondary btn-sm">Exportar CSV</button>
+              <button type="button" class="btn btn-primary btn-sm" id="concept-primary-cta">Copiar chave API</button>
+            </div>
+          </div>
+
+          <!-- CONTEÚDO: VISÃO PARCEIRO -->
+          <div class="app-content" id="view-partner">
+            <div class="app-page-head">
+              <div>
+                <h3 class="app-page-title">Resumo Executivo · Café Raiz Clube</h3>
+                <p class="app-page-sub">Acompanhamento de receita líquida, base ativa de assinantes e andamento das entregas.</p>
+              </div>
+              <span class="badge badge-success"><span class="badge-dot"></span>Operação pronta para vendas</span>
+            </div>
+
+            <div class="grid-4">
+              <div class="kpi-card">
+                <div class="kpi-label"><span>Ganho Líquido (Mês)</span></div>
+                <div class="kpi-value">R$ 26.410,00</div>
+                <div class="kpi-delta"><span class="delta-up">+14,2%</span> líquido após taxas</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-label"><span>MRR Contratado</span></div>
+                <div class="kpi-value">R$ 31.200,00</div>
+                <div class="kpi-delta">Ticket médio R$ 119,50</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-label"><span>Assinantes Ativos</span></div>
+                <div class="kpi-value">261</div>
+                <div class="kpi-delta"><span class="delta-up">+19</span> novos neste ciclo</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-label"><span>Entregas Concluídas</span></div>
+                <div class="kpi-value">94,6%</div>
+                <div class="kpi-delta">14 pacotes em trânsito</div>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="surface-card">
+                <div class="surface-card-title">Evolução de Receita (Últimos 6 meses)</div>
+                <p class="section-desc" style="margin-bottom: 14px;">Comparativo entre faturamento bruto e ganho líquido repassado via split.</p>
+                <svg viewBox="0 0 460 170" width="100%" height="170" role="img" aria-label="Gráfico de barras de receita nos últimos 6 meses">
+                  <line x1="24" y1="140" x2="444" y2="140" stroke="var(--border-subtle)" stroke-width="1" />
+                  <line x1="24" y1="95" x2="444" y2="95" stroke="var(--border-subtle)" stroke-dasharray="3 3" stroke-width="1" />
+                  <line x1="24" y1="50" x2="444" y2="50" stroke="var(--border-subtle)" stroke-dasharray="3 3" stroke-width="1" />
+                  <!-- Jul -->
+                  <rect x="42" y="78" width="18" height="62" rx="3" fill="var(--border-strong)" />
+                  <rect x="64" y="90" width="18" height="50" rx="3" fill="var(--brand-primary)" />
+                  <text x="53" y="158" font-size="11" fill="var(--text-muted)" text-anchor="middle">Jul</text>
+                  <!-- Ago -->
+                  <rect x="110" y="68" width="18" height="72" rx="3" fill="var(--border-strong)" />
+                  <rect x="132" y="82" width="18" height="58" rx="3" fill="var(--brand-primary)" />
+                  <text x="121" y="158" font-size="11" fill="var(--text-muted)" text-anchor="middle">Ago</text>
+                  <!-- Set -->
+                  <rect x="178" y="60" width="18" height="80" rx="3" fill="var(--border-strong)" />
+                  <rect x="200" y="74" width="18" height="66" rx="3" fill="var(--brand-primary)" />
+                  <text x="189" y="158" font-size="11" fill="var(--text-muted)" text-anchor="middle">Set</text>
+                  <!-- Out -->
+                  <rect x="246" y="48" width="18" height="92" rx="3" fill="var(--border-strong)" />
+                  <rect x="268" y="63" width="18" height="77" rx="3" fill="var(--brand-primary)" />
+                  <text x="257" y="158" font-size="11" fill="var(--text-muted)" text-anchor="middle">Out</text>
+                  <!-- Nov -->
+                  <rect x="314" y="38" width="18" height="102" rx="3" fill="var(--border-strong)" />
+                  <rect x="336" y="54" width="18" height="86" rx="3" fill="var(--brand-primary)" />
+                  <text x="325" y="158" font-size="11" fill="var(--text-muted)" text-anchor="middle">Nov</text>
+                  <!-- Dez -->
+                  <rect x="382" y="26" width="18" height="114" rx="3" fill="var(--border-strong)" />
+                  <rect x="404" y="44" width="18" height="96" rx="3" fill="var(--brand-primary)" />
+                  <text x="393" y="158" font-size="11" fill="var(--text-muted)" text-anchor="middle">Dez</text>
+                </svg>
+                <div style="display: flex; gap: 16px; font-size: 12px; color: var(--text-muted); margin-top: 4px;">
+                  <span><strong style="color: var(--text-secondary);">Cinza:</strong> Faturamento Bruto</span>
+                  <span><strong style="color: var(--brand-text);">Violeta:</strong> Ganho Líquido</span>
+                </div>
+              </div>
+
+              <div class="surface-card">
+                <div class="surface-card-title">Checklist de Integração &amp; Saúde</div>
+                <p class="section-desc" style="margin-bottom: 10px;">Status da conexão entre seu checkout externo e o motor SubFlow.</p>
+                <div class="checklist-item">
+                  <span>1. Conta Mercado Pago conectada (Split OAuth)</span>
+                  <span class="badge badge-success">Conectado</span>
+                </div>
+                <div class="checklist-item">
+                  <span>2. Chave de API de produção ativa</span>
+                  <span class="badge badge-success">Ativa</span>
+                </div>
+                <div class="checklist-item">
+                  <span>3. Webhook de eventos de assinatura</span>
+                  <span class="badge badge-success">99,8% entrega</span>
+                </div>
+                <div class="checklist-item">
+                  <span>4. Regra de frete por CEP configurada</span>
+                  <span class="badge badge-brand">Melhor Envio</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- CONTEÚDO: VISÃO OPERAÇÃO -->
+          <div class="app-content" id="view-ops" hidden>
+            <div class="app-page-head">
+              <div>
+                <h3 class="app-page-title">Central de Produção &amp; Expedição</h3>
+                <p class="app-page-sub">Acompanhe o funil físico de pacotes, trate bloqueios de insumo e emita etiquetas em lote.</p>
+              </div>
+              <div style="display: flex; gap: 8px;">
+                <button type="button" class="btn btn-secondary btn-sm">Conferir saldo frete</button>
+                <button type="button" class="btn btn-primary btn-sm">Emitir 14 etiquetas</button>
+              </div>
+            </div>
+
+            <div class="alert-strip">
+              <div class="alert-strip-content">
+                <span class="badge badge-danger">2 bloqueios</span>
+                <span>Existem 2 pedidos parados por falta de insumo no kit Café Especial.</span>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="openDrawerForOrder('PED-2041')">Inspecionar</button>
+            </div>
+
+            <div class="pipeline-strip">
+              <div class="pipeline-step">
+                <span class="pipeline-step-num">Estágio 1</span>
+                <span class="pipeline-step-name">Pedido feito</span>
+                <span class="pipeline-step-val">18</span>
+              </div>
+              <div class="pipeline-step">
+                <span class="pipeline-step-num">Estágio 2</span>
+                <span class="pipeline-step-name">Verif. estoque</span>
+                <span class="pipeline-step-val">9</span>
+              </div>
+              <div class="pipeline-step">
+                <span class="pipeline-step-num">Estágio 3</span>
+                <span class="pipeline-step-name">Confecção</span>
+                <span class="pipeline-step-val">22</span>
+              </div>
+              <div class="pipeline-step">
+                <span class="pipeline-step-num">Estágio 4</span>
+                <span class="pipeline-step-name">Impr. etiqueta</span>
+                <span class="pipeline-step-val">14</span>
+              </div>
+              <div class="pipeline-step">
+                <span class="pipeline-step-num">Estágio 5</span>
+                <span class="pipeline-step-name">Enviado</span>
+                <span class="pipeline-step-val">86</span>
+              </div>
+              <div class="pipeline-step">
+                <span class="pipeline-step-num">Estágio 6</span>
+                <span class="pipeline-step-name">Finalizado</span>
+                <span class="pipeline-step-val">214</span>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="sf-table">
+                <thead>
+                  <tr>
+                    <th>Pedido</th>
+                    <th>Parceiro</th>
+                    <th>Destino</th>
+                    <th>Estoque</th>
+                    <th>Estágio</th>
+                    <th class="num-right">Ação</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="clickable-row" onclick="openDrawerForOrder('PED-2041')">
+                    <td class="sf-mono-num">PED-2041</td>
+                    <td>Café Raiz Clube</td>
+                    <td>São Paulo / SP</td>
+                    <td><span class="badge badge-danger"><span class="badge-dot"></span>Falta insumo</span></td>
+                    <td>Verif. estoque</td>
+                    <td class="num-right"><button type="button" class="btn btn-ghost btn-sm">Abrir</button></td>
+                  </tr>
+                  <tr class="clickable-row" onclick="openDrawerForOrder('PED-2042')">
+                    <td class="sf-mono-num">PED-2042</td>
+                    <td>Adega do Sul</td>
+                    <td>Curitiba / PR</td>
+                    <td><span class="badge badge-success"><span class="badge-dot"></span>Estoque OK</span></td>
+                    <td>Impr. etiqueta</td>
+                    <td class="num-right"><button type="button" class="btn btn-ghost btn-sm">Abrir</button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Drawer lateral nativo (<dialog>) -->
+  <dialog id="order-drawer" class="sf-drawer" aria-labelledby="drawer-title">
+    <div class="drawer-inner">
+      <div class="drawer-header">
+        <div>
+          <div class="eyebrow" style="margin-bottom: 4px;">Inspeção de Pedido</div>
+          <h3 id="drawer-title" class="app-page-title">PED-2041</h3>
+          <p id="drawer-sub" class="app-page-sub">Clube Café Especial · Café Raiz Clube</p>
+        </div>
+        <button type="button" class="btn btn-ghost btn-sm" id="drawer-close">Fechar</button>
+      </div>
+
+      <div class="drawer-body">
+        <div id="drawer-alert" class="alert-strip">
+          <div class="alert-strip-content">
+            <span id="drawer-badge" class="badge badge-danger">Falta insumo</span>
+            <span id="drawer-alert-msg">Item "Grão Torra Média 250g" com saldo zerado.</span>
+          </div>
+        </div>
+
+        <dl class="kv-list">
+          <div class="kv-row"><dt>Assinante</dt><dd id="drawer-subscriber">Marina S. (São Paulo/SP)</dd></div>
+          <div class="kv-row"><dt>Cobrança</dt><dd id="drawer-billing">Pago via Pix · Ciclo 12/2026</dd></div>
+          <div class="kv-row"><dt>Valor Líquido Parceiro</dt><dd id="drawer-net" class="sf-mono-num">R$ 114,90</dd></div>
+          <div class="kv-row"><dt>Rastreio Melhor Envio</dt><dd id="drawer-tracking" class="sf-mono-num">Aguardando etiqueta</dd></div>
+        </dl>
+
+        <div>
+          <div class="swatch-group-label" style="margin-bottom: 10px;">Linha do Tempo Operacional</div>
+          <div class="timeline-list">
+            <div class="timeline-node"><strong>Pedido criado</strong><div style="color: var(--text-muted); font-size: 12px;">Pagamento confirmado e split registrado</div></div>
+            <div class="timeline-node"><strong>Validação de ficha técnica</strong><div style="color: var(--text-muted); font-size: 12px;" id="drawer-timeline-last">Aguardando reposição de estoque</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="drawer-footer">
+        <button type="button" class="btn btn-secondary" id="drawer-cancel">Fechar</button>
+        <button type="button" class="btn btn-primary" id="drawer-action-btn">Liberar para confecção</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div id="copy-toast" class="copy-toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // Alternância Light / Dark Mode
+    const rootEl = document.documentElement;
+    const themeToggle = document.getElementById('theme-toggle');
+
+    themeToggle.addEventListener('click', () => {
+      const next = rootEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      rootEl.setAttribute('data-theme', next);
+      themeToggle.textContent = next === 'dark' ? 'Alternar para Light Mode' : 'Alternar para Dark Mode';
+    });
+
+    // Copiar tokens ao clicar nos swatches
+    const toastEl = document.getElementById('copy-toast');
+    let toastTimer = null;
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('is-visible');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove('is-visible'), 2000);
+    }
+
+    document.querySelectorAll('.swatch-btn').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const value = btn.getAttribute('data-copy');
+        try {
+          await navigator.clipboard.writeText(value);
+          showToast('Copiado: ' + value);
+        } catch {
+          showToast('Token: ' + value);
+        }
+      });
+    });
+
+    // Alternância entre Visão Parceiro e Visão Operação na Tela-Conceito
+    const btnPartner = document.getElementById('btn-view-partner');
+    const btnOps = document.getElementById('btn-view-ops');
+    const viewPartner = document.getElementById('view-partner');
+    const viewOps = document.getElementById('view-ops');
+    const conceptAvatar = document.getElementById('concept-avatar');
+    const conceptUserName = document.getElementById('concept-user-name');
+    const conceptUserRole = document.getElementById('concept-user-role');
+    const conceptCta = document.getElementById('concept-primary-cta');
+
+    function setConceptView(mode) {
+      const isPartner = mode === 'partner';
+      btnPartner.setAttribute('aria-pressed', String(isPartner));
+      btnOps.setAttribute('aria-pressed', String(!isPartner));
+      viewPartner.hidden = !isPartner;
+      viewOps.hidden = isPartner;
+      conceptAvatar.textContent = isPartner ? 'CR' : 'OP';
+      conceptUserName.textContent = isPartner ? 'Café Raiz Clube' : 'Operação Central';
+      conceptUserRole.textContent = isPartner ? 'Portal do Parceiro' : 'Portal Administrativo';
+      conceptCta.textContent = isPartner ? 'Copiar chave API' : 'Novo lote de envio';
+    }
+
+    btnPartner.addEventListener('click', () => setConceptView('partner'));
+    btnOps.addEventListener('click', () => setConceptView('ops'));
+
+    // Drawer lateral nativo (<dialog>)
+    const drawer = document.getElementById('order-drawer');
+    const ORDERS_DATA = {
+      'PED-2041': {
+        title: 'PED-2041',
+        sub: 'Clube Café Especial · Café Raiz Clube',
+        badge: 'Falta insumo',
+        badgeClass: 'badge-danger',
+        alertMsg: 'Item "Grão Torra Média 250g" com saldo zerado.',
+        subscriber: 'Marina S. (São Paulo/SP)',
+        billing: 'Pago via Pix · Ciclo 12/2026',
+        net: 'R$ 114,90',
+        tracking: 'Aguardando etiqueta',
+        timelineLast: 'Bloqueado na verificação de estoque',
+        actionLabel: 'Registrar reposição'
+      },
+      'PED-2042': {
+        title: 'PED-2042',
+        sub: 'Kit Vinho Reserva · Adega do Sul',
+        badge: 'Estoque OK',
+        badgeClass: 'badge-success',
+        alertMsg: 'Todos os insumos reservados e etiqueta gerada em lote.',
+        subscriber: 'Rafael C. (Curitiba/PR)',
+        billing: 'Pago no Cartão · Ciclo 12/2026',
+        net: 'R$ 189,00',
+        tracking: 'BR-849201-ME',
+        timelineLast: 'Etiqueta Melhor Envio pronta para postagem',
+        actionLabel: 'Baixar etiqueta PDF'
+      },
+      'PED-2043': {
+        title: 'PED-2043',
+        sub: 'Clube Café Especial · Café Raiz Clube',
+        badge: 'Em retentativa',
+        badgeClass: 'badge-warning',
+        alertMsg: 'Cobrança falhou em D0. Próxima tentativa automática em D+3.',
+        subscriber: 'Juliana M. (Belo Horizonte/MG)',
+        billing: 'Em retentativa · Ciclo 12/2026',
+        net: 'R$ 114,90',
+        tracking: 'Aguardando pagamento',
+        timelineLast: 'Régua automática de recuperação enviada',
+        actionLabel: 'Reenviar link Pix'
+      }
+    };
+
+    window.openDrawerForOrder = function (orderId) {
+      const data = ORDERS_DATA[orderId] || ORDERS_DATA['PED-2041'];
+      document.getElementById('drawer-title').textContent = data.title;
+      document.getElementById('drawer-sub').textContent = data.sub;
+      const badgeEl = document.getElementById('drawer-badge');
+      badgeEl.textContent = data.badge;
+      badgeEl.className = 'badge ' + data.badgeClass;
+      document.getElementById('drawer-alert-msg').textContent = data.alertMsg;
+      document.getElementById('drawer-subscriber').textContent = data.subscriber;
+      document.getElementById('drawer-billing').textContent = data.billing;
+      document.getElementById('drawer-net').textContent = data.net;
+      document.getElementById('drawer-tracking').textContent = data.tracking;
+      document.getElementById('drawer-timeline-last').textContent = data.timelineLast;
+      document.getElementById('drawer-action-btn').textContent = data.actionLabel;
+      drawer.showModal();
+    };
+
+    document.getElementById('drawer-close').addEventListener('click', () => drawer.close());
+    document.getElementById('drawer-cancel').addEventListener('click', () => drawer.close());
+    drawer.addEventListener('click', (e) => {
+      if (e.target === drawer) drawer.close();
+    });
+  </script>
+</body>
+</html>
