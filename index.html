@@ -1,67 +1,52 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="refresh" content="0; url=./prototypes/visao-geral.html" />
-  <title>SubFlow — Protótipos</title>
-  <script>
-    window.location.replace('./prototypes/visao-geral.html');
-  </script>
-  <style>
-    body {
-      margin: 0;
-      font-family: Inter, system-ui, -apple-system, sans-serif;
-      background: #FAFAFB;
-      color: #0F172A;
-      display: grid;
-      place-items: center;
-      min-height: 100vh;
-      padding: 24px;
-    }
-    main {
-      max-width: 420px;
-      width: 100%;
-      background: #FFFFFF;
-      border: 1px solid #E6E8EC;
-      border-radius: 12px;
-      padding: 24px;
-    }
-    h1 {
-      margin: 0 0 8px;
-      font-size: 18px;
-    }
-    p {
-      margin: 0 0 16px;
-      font-size: 14px;
-      color: #475569;
-    }
-    ul {
-      margin: 0;
-      padding-left: 18px;
-      display: grid;
-      gap: 8px;
-      font-size: 14px;
-    }
-    a {
-      color: #6D28D9;
-      text-decoration: none;
-      font-weight: 600;
-    }
-    a:hover {
-      text-decoration: underline;
-    }
-  </style>
-</head>
-<body>
-  <main>
-    <h1>SubFlow</h1>
-    <p>Redirecionando para a Visão Geral. Caso não redirecione automaticamente, acesse:</p>
-    <ul>
-      <li><a href="./prototypes/visao-geral.html">Visão Geral</a></li>
-      <li><a href="./prototypes/configuracoes.html">Configurações</a></li>
-      <li><a href="./brand/index.html">Brand Kit</a></li>
-    </ul>
-  </main>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/svg+xml" href="/subflow/favicon.svg" />
+    <script>
+      ;(function () {
+        try {
+          var m = document.cookie.match(/(?:^|;\s*)vite-ui-theme=([^;]+)/)
+          var theme = m ? decodeURIComponent(m[1]) : 'system'
+          var resolved =
+            theme === 'dark' ||
+            (theme === 'system' &&
+              window.matchMedia('(prefers-color-scheme: dark)').matches)
+              ? 'dark'
+              : 'light'
+          document.documentElement.classList.add(resolved)
+        } catch (_) {}
+      })()
+    </script>
+
+    <!-- Primary Meta Tags -->
+    <title>SubFlow CRM — Operação de Assinaturas e Fulfillment</title>
+    <meta
+      name="title"
+      content="SubFlow CRM — Operação de Assinaturas e Fulfillment"
+    />
+    <meta
+      name="description"
+      content="Plataforma B2B2C para gestão de clubes de assinatura, pagamentos recorrentes Mercado Pago, Melhor Envio em lote e conformidade LGPD."
+    />
+
+    <!-- font family -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <meta name="theme-color" content="#09090b" />
+    <script type="module" crossorigin src="/subflow/assets/index-CsOj6I2T.js"></script>
+    <link rel="modulepreload" crossorigin href="/subflow/assets/jsx-runtime-Blx5QhbK.js">
+    <link rel="stylesheet" crossorigin href="/subflow/assets/index-DqO4U-4W.css">
+  </head>
+
+  <body>
+    <div id="root"></div>
+  </body>
 </html>
